@@ -68,6 +68,12 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 
 <!-- ALL_PROJECTS:START -->
 <details>
+<summary><a href="https://github.com/Quchaosheng/robot-runtime-assurance"><strong>robot-runtime-assurance</strong></a></summary>
+<br>Black-box runtime assurance and system acceptance for embodied robot runtimes: fault injection, three-state verdicts (confirmed/refuted/insufficient_evidence) and re-checkable evidence bundles.<br>
+<code>Python</code> · <code>Shell</code>
+</details>
+
+<details>
 <summary><a href="https://github.com/Quchaosheng/ros2-control-vcan-motor-demo"><strong>ros2-control-vcan-motor-demo</strong></a></summary>
 <br>ros2_control hardware interface over SocketCAN with 7 deterministic fault injectors; launch tests assert the safe-stop frame count upper bound at the CAN byte level.<br>
 <code>C++17</code> · <code>ROS 2 Humble</code> · <code>ros2_control</code> · <code>SocketCAN</code> · <code>launch_testing</code>

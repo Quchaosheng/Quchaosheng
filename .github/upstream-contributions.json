@@ -1,0 +1,326 @@
+{
+  "note": "Curated registry of upstream contributions. Edited by hand; verified by scripts/upstream-contributions.js. A record is not a claim: the updater reads live state and refuses to count a pull request authored by another account, targeting a repository this account owns, or merged by this account. Linux submissions use kind \"linux-patch\" with a mainline commit and the mailing-list URL, never an assumed GitHub pull request.",
+  "author": "Quchaosheng",
+  "authorEmail": "chaosheng.qu.linux@gmail.com",
+  "records": [
+    {
+      "id": "BehaviorTree/BehaviorTree.CPP#1217",
+      "kind": "github-pr",
+      "repo": "BehaviorTree/BehaviorTree.CPP",
+      "number": 1217,
+      "summary": "Halt the running branch before starting another asynchronous action"
+    },
+    {
+      "id": "BehaviorTree/BehaviorTree.CPP#1289",
+      "kind": "github-pr",
+      "repo": "BehaviorTree/BehaviorTree.CPP",
+      "number": 1289,
+      "summary": "Roll back a rejected XML load as a whole, and keep Tree's destructor from throwing"
+    },
+    {
+      "id": "BehaviorTree/BehaviorTree.CPP#1297",
+      "kind": "github-pr",
+      "repo": "BehaviorTree/BehaviorTree.CPP",
+      "number": 1297,
+      "summary": "minicoro: suppress the MSVC padding warning for _mco_fiber"
+    },
+    {
+      "id": "eProsima/Fast-DDS#6557",
+      "kind": "github-pr",
+      "repo": "eProsima/Fast-DDS",
+      "number": 6557,
+      "summary": "Fix a race that lets the payload pool registry hand out a null pool"
+    },
+    {
+      "id": "eProsima/Fast-DDS#6558",
+      "kind": "github-pr",
+      "repo": "eProsima/Fast-DDS",
+      "number": 6558,
+      "summary": "Fix UDP send timeout for durations of one second or longer"
+    },
+    {
+      "id": "eProsima/Fast-DDS#6559",
+      "kind": "github-pr",
+      "repo": "eProsima/Fast-DDS",
+      "number": 6559,
+      "summary": "Avoid a 333 ms wait when opening a healthy shared memory port"
+    },
+    {
+      "id": "iovisor/bcc#5560",
+      "kind": "github-pr",
+      "repo": "iovisor/bcc",
+      "number": 5560,
+      "summary": "libbpf-tools/readahead: match filemap_alloc_folio_noprof() signature"
+    },
+    {
+      "id": "iovisor/bcc#5561",
+      "kind": "github-pr",
+      "repo": "iovisor/bcc",
+      "number": 5561,
+      "summary": "libbpf-tools: support 4.19/5.4 LTS kernels"
+    },
+    {
+      "id": "iovisor/bcc#5562",
+      "kind": "github-pr",
+      "repo": "iovisor/bcc",
+      "number": 5562,
+      "summary": "tools/ulockstat: add user-space mutex lock contention tool"
+    },
+    {
+      "id": "iovisor/bcc#5606",
+      "kind": "github-pr",
+      "repo": "iovisor/bcc",
+      "number": 5606,
+      "summary": "SECURITY.md: add a private reporting path"
+    },
+    {
+      "id": "moveit/moveit2#3903",
+      "kind": "github-pr",
+      "repo": "moveit/moveit2",
+      "number": 3903,
+      "summary": "Give the MoveGroup move action an owned goal worker"
+    },
+    {
+      "id": "moveit/moveit2#3988",
+      "kind": "github-pr",
+      "repo": "moveit/moveit2",
+      "number": 3988,
+      "summary": "rdf_loader: remove the empty robot_description parameter again"
+    },
+    {
+      "id": "moveit/moveit2#3989",
+      "kind": "github-pr",
+      "repo": "moveit/moveit2",
+      "number": 3989,
+      "summary": "moveit_setup_controllers: start from the robot model's default positions"
+    },
+    {
+      "id": "pollen-robotics/microduck#287",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 287,
+      "summary": "The clock bridge gets a reader, and states what its bound is worth"
+    },
+    {
+      "id": "pollen-robotics/microduck#295",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 295,
+      "summary": "duck-control: the shutdown mask clears input-voltage, and the span says which rail"
+    },
+    {
+      "id": "pollen-robotics/microduck#321",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 321,
+      "summary": "duck-sim: escape the updater TOML's backticks, and lint the script in CI"
+    },
+    {
+      "id": "pollen-robotics/microduck#432",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 432,
+      "summary": "mediad: date frames on the robot clock"
+    },
+    {
+      "id": "pollen-robotics/microduck#532",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 532,
+      "summary": "Let the pet worker read a recording instead of the mic"
+    },
+    {
+      "id": "pollen-robotics/microduck#622",
+      "kind": "github-pr",
+      "repo": "pollen-robotics/microduck",
+      "number": 622,
+      "summary": "autod: don't brace a seated duck for backing"
+    },
+    {
+      "id": "ros2/launch#1002",
+      "kind": "github-pr",
+      "repo": "ros2/launch",
+      "number": 1002,
+      "summary": "Preserve CTest target identity in JUnit results"
+    },
+    {
+      "id": "ros2/launch#1003",
+      "kind": "github-pr",
+      "repo": "ros2/launch",
+      "number": 1003,
+      "summary": "Reject invalid GroupAction boolean attributes"
+    },
+    {
+      "id": "ros2/launch#1004",
+      "kind": "github-pr",
+      "repo": "ros2/launch",
+      "number": 1004,
+      "summary": "Reject invalid executable boolean attributes"
+    },
+    {
+      "id": "ros2/rcl_logging#149",
+      "kind": "github-pr",
+      "repo": "ros2/rcl_logging",
+      "number": 149,
+      "summary": "Keep logging plugin loaded during process exit"
+    },
+    {
+      "id": "ros2/rcl_logging#150",
+      "kind": "github-pr",
+      "repo": "ros2/rcl_logging",
+      "number": 150,
+      "summary": "Keep logging plugin loaded during process exit"
+    },
+    {
+      "id": "ros2/rclcpp#3368",
+      "kind": "github-pr",
+      "repo": "ros2/rclcpp",
+      "number": 3368,
+      "summary": "Emit executor execute tracepoint from shared entity paths"
+    },
+    {
+      "id": "ros2/rclcpp#3370",
+      "kind": "github-pr",
+      "repo": "ros2/rclcpp",
+      "number": 3370,
+      "summary": "Unregister the RMW subscription callback before finalizing the handle"
+    },
+    {
+      "id": "ros2/rclcpp#3375",
+      "kind": "github-pr",
+      "repo": "ros2/rclcpp",
+      "number": 3375,
+      "summary": "Add a backlog test for the EventsCBGExecutor"
+    },
+    {
+      "id": "ros2/rmw_implementation#305",
+      "kind": "github-pr",
+      "repo": "ros2/rmw_implementation",
+      "number": 305,
+      "summary": "Keep RMW plugin loaded during process exit"
+    },
+    {
+      "id": "ros2/rmw_implementation#306",
+      "kind": "github-pr",
+      "repo": "ros2/rmw_implementation",
+      "number": 306,
+      "summary": "Keep RMW plugin loaded during process exit"
+    },
+    {
+      "id": "ros2/rmw_zenoh#1074",
+      "kind": "github-pr",
+      "repo": "ros2/rmw_zenoh",
+      "number": 1074,
+      "summary": "Deserialize subscription payloads in place"
+    },
+    {
+      "id": "ros-controls/ros2_control#3619",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3619,
+      "summary": "Fix data race in overrun warning parameter"
+    },
+    {
+      "id": "ros-controls/ros2_control#3629",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3629,
+      "summary": "Silence the expected mode switch failure on hardware fault deactivation"
+    },
+    {
+      "id": "ros-controls/ros2_control#3630",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3630,
+      "summary": "Deactivate controllers when their hardware component is deactivated v…"
+    },
+    {
+      "id": "ros-controls/ros2_control#3632",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3632,
+      "summary": "Avoid heap allocations in the real-time command limit enforcement"
+    },
+    {
+      "id": "ros-controls/ros2_control#3685",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3685,
+      "summary": "controller_manager: bound the switch controller timeout by a deadline"
+    },
+    {
+      "id": "ros-controls/ros2_control#3691",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3691,
+      "summary": "Fix data race on the notified_ flag in Handle"
+    },
+    {
+      "id": "ros-controls/ros2_control#3700",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3700,
+      "summary": "Recover control loop from backward simulation time jumps"
+    },
+    {
+      "id": "ros-controls/ros2_control#3714",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3714,
+      "summary": "Make --unload-on-kill ignore a second SIGINT before cleanup"
+    },
+    {
+      "id": "ros-controls/ros2_control#3744",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3744,
+      "summary": "Accept parameter files that nest the namespace as a section"
+    },
+    {
+      "id": "ros-controls/ros2_control#3811",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3811,
+      "summary": "hardware_interface: take the shutdown locks in load order"
+    },
+    {
+      "id": "ros-controls/ros2_control#3831",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control",
+      "number": 3831,
+      "summary": "test_spawner_unspawner: synchronise on the spawner, not on /proc"
+    },
+    {
+      "id": "ros-controls/ros2_control_demos#1198",
+      "kind": "github-pr",
+      "repo": "ros-controls/ros2_control_demos",
+      "number": 1198,
+      "summary": "Add Linux SocketCAN differential-drive hardware example"
+    },
+    {
+      "id": "ros-perception/vision_opencv#571",
+      "kind": "github-pr",
+      "repo": "ros-perception/vision_opencv",
+      "number": 571,
+      "summary": "Fix cv_bridge CMake CMP0167 compatibility"
+    },
+    {
+      "id": "SurveyController/surveycore-py#5",
+      "kind": "github-pr",
+      "repo": "SurveyController/surveycore-py",
+      "number": 5,
+      "summary": "feat(reverse-fill): 支持多选题逐字回放"
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "OpenFuckJob/FuckJob",
+      "numbers": [
+        4,
+        10,
+        12
+      ],
+      "reason": "Not an engineering upstream project; the pull requests are closed and unmerged. Excluded from the registry rather than listed as contributions."
+    }
+  ]
+}

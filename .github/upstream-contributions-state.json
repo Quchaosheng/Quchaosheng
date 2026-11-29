@@ -1,0 +1,401 @@
+{
+  "checkedAt": "2026-11-29T23:50:12Z",
+  "entries": {
+    "BehaviorTree/BehaviorTree.CPP#1217": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-30T01:44:31Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "BehaviorTree/BehaviorTree.CPP#1289": {
+      "status": "merged",
+      "mergedAt": "2026-11-12T21:34:33Z",
+      "mergeCommit": "0ffae1c27067a059d3e6714aa05d517992e0aeef",
+      "mergedBy": "facontidavide",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "BehaviorTree/BehaviorTree.CPP#1297": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-22T02:49:29Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "eProsima/Fast-DDS#6557": {
+      "status": "merged",
+      "mergedAt": "2026-10-19T06:12:16Z",
+      "mergeCommit": "e48948e1e91e5b2d49294b8b25f8c19bb0784d62",
+      "mergedBy": "MiguelCompany",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "eProsima/Fast-DDS#6558": {
+      "status": "merged",
+      "mergedAt": "2026-10-19T06:43:19Z",
+      "mergeCommit": "0ad990cd56c5f1ec25122bf7e93b961df021c3ce",
+      "mergedBy": "MiguelCompany",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "eProsima/Fast-DDS#6559": {
+      "status": "merged",
+      "mergedAt": "2026-10-30T11:16:55Z",
+      "mergeCommit": "b9e087308b4ef02f2c8c8982abaf8286166f8457",
+      "mergedBy": "MiguelCompany",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "iovisor/bcc#5560": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-20T02:14:35Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "iovisor/bcc#5561": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-20T02:38:30Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "iovisor/bcc#5562": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-20T02:51:43Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "iovisor/bcc#5606": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-22T03:20:33Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "moveit/moveit2#3903": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-30T01:41:01Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "moveit/moveit2#3988": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-22T03:12:03Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "moveit/moveit2#3989": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-22T03:18:43Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#287": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-15T07:51:00Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#295": {
+      "status": "merged",
+      "mergedAt": "2026-09-22T14:34:07Z",
+      "mergeCommit": "b2c07766f21ecf39129aab7be5eff87c10d71250",
+      "mergedBy": "pierre-rouanet",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#321": {
+      "status": "merged",
+      "mergedAt": "2026-09-23T08:48:15Z",
+      "mergeCommit": "e5bd7ae7c72f1e4d14f7e1151e9876eab30fee8b",
+      "mergedBy": "pierre-rouanet",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#432": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-22T07:20:45Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#532": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-05T09:57:18Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "pollen-robotics/microduck#622": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-22T13:41:04Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/launch#1002": {
+      "status": "merged",
+      "mergedAt": "2026-09-29T16:04:26Z",
+      "mergeCommit": "58e2a722bed36745be84828986b63dbe29dcd9d5",
+      "mergedBy": "wjwwood",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/launch#1003": {
+      "status": "merged",
+      "mergedAt": "2026-09-18T21:36:45Z",
+      "mergeCommit": "8ce45a8526eebdf9b44a5dbbe298c46760ea421d",
+      "mergedBy": "wjwwood",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/launch#1004": {
+      "status": "merged",
+      "mergedAt": "2026-09-28T23:19:30Z",
+      "mergeCommit": "0b242cab44a558c7ad8fb9382d7d6ac39c474085",
+      "mergedBy": "wjwwood",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rcl_logging#149": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-10-21T04:55:59Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rcl_logging#150": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-21T05:34:58Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rclcpp#3368": {
+      "status": "merged",
+      "mergedAt": "2026-10-26T18:37:44Z",
+      "mergeCommit": "685402cf7e1b3abfb714935b94d20051cda58d23",
+      "mergedBy": "ahcorde",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rclcpp#3370": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-21T06:56:52Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rclcpp#3375": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-26T02:15:41Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rmw_implementation#305": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-10-21T04:55:51Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rmw_implementation#306": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-21T05:34:56Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros2/rmw_zenoh#1074": {
+      "status": "merged",
+      "mergedAt": "2026-10-22T07:53:21Z",
+      "mergeCommit": "678931f89c33e8bcdcd0c28e582cbac5c65b3180",
+      "mergedBy": "ahcorde",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3619": {
+      "status": "merged",
+      "mergedAt": "2026-09-14T21:49:35Z",
+      "mergeCommit": "17e2c1a85452c94e9024c62ca097e37f3a27e2fc",
+      "mergedBy": "saikishor",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3629": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-18T06:42:20Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3630": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-18T07:22:52Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3632": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-09-19T03:18:11Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3685": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-11T03:07:04Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3691": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-10-12T07:11:52Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3700": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-10-22T01:00:12Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3714": {
+      "status": "merged",
+      "mergedAt": "2026-11-20T12:06:45Z",
+      "mergeCommit": "2bf8c212f7a39ca1d6736fed43ccd6e85f1cfd9b",
+      "mergedBy": "christophfroehlich",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3744": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-11-03T13:18:36Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3811": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-21T14:23:36Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control#3831": {
+      "status": "pending",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": null,
+      "createdAt": "2026-11-28T05:28:41Z",
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-controls/ros2_control_demos#1198": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-11-18T18:30:50Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "ros-perception/vision_opencv#571": {
+      "status": "closed",
+      "mergedAt": null,
+      "mergeCommit": null,
+      "mergedBy": null,
+      "closedAt": "2026-10-21T02:00:22Z",
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    },
+    "SurveyController/surveycore-py#5": {
+      "status": "merged",
+      "mergedAt": "2026-11-09T09:38:40Z",
+      "mergeCommit": "f73d1047d2406eee3d03f05c72ef5ad9e143190d",
+      "mergedBy": "hungryM0",
+      "closedAt": null,
+      "createdAt": null,
+      "checkedAt": "2026-11-29T23:50:12Z"
+    }
+  }
+}

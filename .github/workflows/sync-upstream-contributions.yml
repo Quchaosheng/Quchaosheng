@@ -1,0 +1,85 @@
+name: Sync upstream contributions
+
+# Read-only verification of the curated upstream-contribution registry.
+#
+# It reads live pull-request state from the GitHub API and rewrites only the
+# block between <!-- UPSTREAM:START --> and <!-- UPSTREAM:END --> in README.md.
+# It never writes to an upstream repository, and it never commits on a pull
+# request: pull requests only run the test job.
+#
+# Weekly rather than daily on purpose: the rendered "checked at" timestamp is
+# the time the statuses were actually verified, so a more frequent schedule
+# would manufacture a commit per run without adding information.
+
+on:
+  pull_request:
+  schedule:
+    - cron: "23 2 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/upstream-contributions.json
+      - .github/workflows/sync-upstream-contributions.yml
+      - scripts/upstream-contributions.js
+      - tests/upstream-contributions.test.js
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-upstream-contributions-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test the registry verifier
+        run: node --test tests/upstream-contributions.test.js
+
+  sync:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify records and render the registry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/upstream-contributions.js
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          if git diff --quiet -- README.md .github/upstream-contributions-state.json; then
+            echo "Upstream contribution registry is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md .github/upstream-contributions-state.json
+          git commit -m "docs: sync upstream contribution registry"
+          git push

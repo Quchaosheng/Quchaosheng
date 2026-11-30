@@ -94,12 +94,68 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 
 ## 上游开源
 
-提交到其他开源项目的 Pull Request，均处于审核中、尚未合并：
+提交到其他开源项目、经过核对的贡献记录。登记表由人工维护，状态由只读工作流每周核对；合入、待审与关闭未合入分开列出。
 
-- [ros-controls/ros2_control_demos #1198](https://github.com/ros-controls/ros2_control_demos/pull/1198)：Linux SocketCAN 差速移动底盘硬件接口示例。
-- [ros-perception/vision_opencv #571](https://github.com/ros-perception/vision_opencv/pull/571)：`cv_bridge` 的 CMake CMP0167 兼容性修复。
+<!-- UPSTREAM:START -->
+> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-11-29T23:50:12Z。
+> 计数规则：只有当 PR 由 Quchaosheng 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。
 
-状态随上游审核进度更新；未合并的提交按提交而非已采纳贡献列出。
+**已合入上游（14）**
+
+- [ros-controls/ros2_control #3714](https://github.com/ros-controls/ros2_control/pull/3714) — Make --unload-on-kill ignore a second SIGINT before cleanup（合入提交 `2bf8c212f7a3`）
+- [BehaviorTree/BehaviorTree.CPP #1289](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1289) — Roll back a rejected XML load as a whole, and keep Tree's destructor from throwing（合入提交 `0ffae1c27067`）
+- [SurveyController/surveycore-py #5](https://github.com/SurveyController/surveycore-py/pull/5) — feat(reverse-fill): 支持多选题逐字回放（合入提交 `f73d1047d240`）
+- [eProsima/Fast-DDS #6559](https://github.com/eProsima/Fast-DDS/pull/6559) — Avoid a 333 ms wait when opening a healthy shared memory port（合入提交 `b9e087308b4e`）
+- [ros2/rclcpp #3368](https://github.com/ros2/rclcpp/pull/3368) — Emit executor execute tracepoint from shared entity paths（合入提交 `685402cf7e1b`）
+- [ros2/rmw_zenoh #1074](https://github.com/ros2/rmw_zenoh/pull/1074) — Deserialize subscription payloads in place（合入提交 `678931f89c33`）
+- [eProsima/Fast-DDS #6558](https://github.com/eProsima/Fast-DDS/pull/6558) — Fix UDP send timeout for durations of one second or longer（合入提交 `0ad990cd56c5`）
+- [eProsima/Fast-DDS #6557](https://github.com/eProsima/Fast-DDS/pull/6557) — Fix a race that lets the payload pool registry hand out a null pool（合入提交 `e48948e1e91e`）
+- [ros2/launch #1002](https://github.com/ros2/launch/pull/1002) — Preserve CTest target identity in JUnit results（合入提交 `58e2a722bed3`）
+- [ros2/launch #1004](https://github.com/ros2/launch/pull/1004) — Reject invalid executable boolean attributes（合入提交 `0b242cab44a5`）
+- [pollen-robotics/microduck #321](https://github.com/pollen-robotics/microduck/pull/321) — duck-sim: escape the updater TOML's backticks, and lint the script in CI（合入提交 `e5bd7ae7c72f`）
+- [pollen-robotics/microduck #295](https://github.com/pollen-robotics/microduck/pull/295) — duck-control: the shutdown mask clears input-voltage, and the span says which rail（合入提交 `b2c07766f21e`）
+- [ros2/launch #1003](https://github.com/ros2/launch/pull/1003) — Reject invalid GroupAction boolean attributes（合入提交 `8ce45a8526ee`）
+- [ros-controls/ros2_control #3619](https://github.com/ros-controls/ros2_control/pull/3619) — Fix data race in overrun warning parameter（合入提交 `17e2c1a85452`）
+
+**待审（未合并）（24）**
+
+- [ros-controls/ros2_control #3831](https://github.com/ros-controls/ros2_control/pull/3831) — test_spawner_unspawner: synchronise on the spawner, not on /proc
+- [pollen-robotics/microduck #622](https://github.com/pollen-robotics/microduck/pull/622) — autod: don't brace a seated duck for backing
+- [iovisor/bcc #5606](https://github.com/iovisor/bcc/pull/5606) — SECURITY.md: add a private reporting path
+- [moveit/moveit2 #3989](https://github.com/moveit/moveit2/pull/3989) — moveit_setup_controllers: start from the robot model's default positions
+- [moveit/moveit2 #3988](https://github.com/moveit/moveit2/pull/3988) — rdf_loader: remove the empty robot_description parameter again
+- [BehaviorTree/BehaviorTree.CPP #1297](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1297) — minicoro: suppress the MSVC padding warning for _mco_fiber
+- [ros-controls/ros2_control #3811](https://github.com/ros-controls/ros2_control/pull/3811) — hardware_interface: take the shutdown locks in load order
+- [pollen-robotics/microduck #532](https://github.com/pollen-robotics/microduck/pull/532) — Let the pet worker read a recording instead of the mic
+- [ros2/rclcpp #3375](https://github.com/ros2/rclcpp/pull/3375) — Add a backlog test for the EventsCBGExecutor
+- [pollen-robotics/microduck #432](https://github.com/pollen-robotics/microduck/pull/432) — mediad: date frames on the robot clock
+- [ros2/rclcpp #3370](https://github.com/ros2/rclcpp/pull/3370) — Unregister the RMW subscription callback before finalizing the handle
+- [ros2/rcl_logging #150](https://github.com/ros2/rcl_logging/pull/150) — Keep logging plugin loaded during process exit
+- [ros2/rmw_implementation #306](https://github.com/ros2/rmw_implementation/pull/306) — Keep RMW plugin loaded during process exit
+- [ros-controls/ros2_control #3691](https://github.com/ros-controls/ros2_control/pull/3691) — Fix data race on the notified_ flag in Handle
+- [ros-controls/ros2_control #3685](https://github.com/ros-controls/ros2_control/pull/3685) — controller_manager: bound the switch controller timeout by a deadline
+- [BehaviorTree/BehaviorTree.CPP #1217](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1217) — Halt the running branch before starting another asynchronous action
+- [moveit/moveit2 #3903](https://github.com/moveit/moveit2/pull/3903) — Give the MoveGroup move action an owned goal worker
+- [iovisor/bcc #5562](https://github.com/iovisor/bcc/pull/5562) — tools/ulockstat: add user-space mutex lock contention tool
+- [iovisor/bcc #5561](https://github.com/iovisor/bcc/pull/5561) — libbpf-tools: support 4.19/5.4 LTS kernels
+- [iovisor/bcc #5560](https://github.com/iovisor/bcc/pull/5560) — libbpf-tools/readahead: match filemap_alloc_folio_noprof() signature
+- [ros-controls/ros2_control #3632](https://github.com/ros-controls/ros2_control/pull/3632) — Avoid heap allocations in the real-time command limit enforcement
+- [ros-controls/ros2_control #3630](https://github.com/ros-controls/ros2_control/pull/3630) — Deactivate controllers when their hardware component is deactivated v…
+- [ros-controls/ros2_control #3629](https://github.com/ros-controls/ros2_control/pull/3629) — Silence the expected mode switch failure on hardware fault deactivation
+- [pollen-robotics/microduck #287](https://github.com/pollen-robotics/microduck/pull/287) — The clock bridge gets a reader, and states what its bound is worth
+
+**已关闭未合入（6）**
+
+- [ros-controls/ros2_control_demos #1198](https://github.com/ros-controls/ros2_control_demos/pull/1198) — Add Linux SocketCAN differential-drive hardware example（2026-11-18 关闭，未合入）
+- [ros-controls/ros2_control #3744](https://github.com/ros-controls/ros2_control/pull/3744) — Accept parameter files that nest the namespace as a section（2026-11-03 关闭，未合入）
+- [ros-controls/ros2_control #3700](https://github.com/ros-controls/ros2_control/pull/3700) — Recover control loop from backward simulation time jumps（2026-10-22 关闭，未合入）
+- [ros2/rcl_logging #149](https://github.com/ros2/rcl_logging/pull/149) — Keep logging plugin loaded during process exit（2026-10-21 关闭，未合入）
+- [ros2/rmw_implementation #305](https://github.com/ros2/rmw_implementation/pull/305) — Keep RMW plugin loaded during process exit（2026-10-21 关闭，未合入）
+- [ros-perception/vision_opencv #571](https://github.com/ros-perception/vision_opencv/pull/571) — Fix cv_bridge CMake CMP0167 compatibility（2026-10-21 关闭，未合入）
+
+<!-- UPSTREAM:END -->
+
+登记表与核对逻辑见 [`.github/upstream-contributions.json`](.github/upstream-contributions.json)、[`scripts/upstream-contributions.js`](scripts/upstream-contributions.js) 与 [`tests/upstream-contributions.test.js`](tests/upstream-contributions.test.js)。fork 内自提 PR、本地分支和自行合并的 fork PR 不计为上游贡献；Linux 提交以邮件列表与主线提交为证据。
 
 ## 工具与技术
 

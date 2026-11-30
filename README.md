@@ -97,7 +97,7 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 提交到其他开源项目、经过核对的贡献记录。登记表由人工维护，状态由只读工作流每周核对；合入、待审与关闭未合入分开列出。
 
 <!-- UPSTREAM:START -->
-> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-11-29T23:50:12Z。
+> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-11-30T07:56:21Z。
 > 计数规则：只有当 PR 由 Quchaosheng 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。
 
 **已合入上游（14）**

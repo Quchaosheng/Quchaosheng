@@ -97,11 +97,12 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 提交到其他开源项目、经过核对的贡献记录。登记表由人工维护，状态由只读工作流每周核对；合入、待审与关闭未合入分开列出。
 
 <!-- UPSTREAM:START -->
-> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-11-30T07:56:21Z。
+> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-12-07T11:46:02Z。
 > 计数规则：只有当 PR 由 Quchaosheng 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。
 
-**已合入上游（14）**
+**已合入上游（15）**
 
+- [pollen-robotics/microduck #432](https://github.com/pollen-robotics/microduck/pull/432) — mediad: date frames on the robot clock（合入提交 `1f24c194a727`）
 - [ros-controls/ros2_control #3714](https://github.com/ros-controls/ros2_control/pull/3714) — Make --unload-on-kill ignore a second SIGINT before cleanup（合入提交 `2bf8c212f7a3`）
 - [BehaviorTree/BehaviorTree.CPP #1289](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1289) — Roll back a rejected XML load as a whole, and keep Tree's destructor from throwing（合入提交 `0ffae1c27067`）
 - [SurveyController/surveycore-py #5](https://github.com/SurveyController/surveycore-py/pull/5) — feat(reverse-fill): 支持多选题逐字回放（合入提交 `f73d1047d240`）
@@ -117,7 +118,7 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 - [ros2/launch #1003](https://github.com/ros2/launch/pull/1003) — Reject invalid GroupAction boolean attributes（合入提交 `8ce45a8526ee`）
 - [ros-controls/ros2_control #3619](https://github.com/ros-controls/ros2_control/pull/3619) — Fix data race in overrun warning parameter（合入提交 `17e2c1a85452`）
 
-**待审（未合并）（24）**
+**待审（未合并）（23）**
 
 - [ros-controls/ros2_control #3831](https://github.com/ros-controls/ros2_control/pull/3831) — test_spawner_unspawner: synchronise on the spawner, not on /proc
 - [pollen-robotics/microduck #622](https://github.com/pollen-robotics/microduck/pull/622) — autod: don't brace a seated duck for backing
@@ -128,7 +129,6 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 - [ros-controls/ros2_control #3811](https://github.com/ros-controls/ros2_control/pull/3811) — hardware_interface: take the shutdown locks in load order
 - [pollen-robotics/microduck #532](https://github.com/pollen-robotics/microduck/pull/532) — Let the pet worker read a recording instead of the mic
 - [ros2/rclcpp #3375](https://github.com/ros2/rclcpp/pull/3375) — Add a backlog test for the EventsCBGExecutor
-- [pollen-robotics/microduck #432](https://github.com/pollen-robotics/microduck/pull/432) — mediad: date frames on the robot clock
 - [ros2/rclcpp #3370](https://github.com/ros2/rclcpp/pull/3370) — Unregister the RMW subscription callback before finalizing the handle
 - [ros2/rcl_logging #150](https://github.com/ros2/rcl_logging/pull/150) — Keep logging plugin loaded during process exit
 - [ros2/rmw_implementation #306](https://github.com/ros2/rmw_implementation/pull/306) — Keep RMW plugin loaded during process exit

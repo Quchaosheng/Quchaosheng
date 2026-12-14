@@ -97,11 +97,12 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 提交到其他开源项目、经过核对的贡献记录。登记表由人工维护，状态由只读工作流每周核对；合入、待审与关闭未合入分开列出。
 
 <!-- UPSTREAM:START -->
-> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-12-07T11:46:02Z。
+> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-12-14T17:41:45Z。
 > 计数规则：只有当 PR 由 Quchaosheng 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。
 
-**已合入上游（15）**
+**已合入上游（16）**
 
+- [BehaviorTree/BehaviorTree.CPP #1297](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1297) — minicoro: suppress the MSVC padding warning for _mco_fiber（合入提交 `ddb041af0230`）
 - [pollen-robotics/microduck #432](https://github.com/pollen-robotics/microduck/pull/432) — mediad: date frames on the robot clock（合入提交 `1f24c194a727`）
 - [ros-controls/ros2_control #3714](https://github.com/ros-controls/ros2_control/pull/3714) — Make --unload-on-kill ignore a second SIGINT before cleanup（合入提交 `2bf8c212f7a3`）
 - [BehaviorTree/BehaviorTree.CPP #1289](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1289) — Roll back a rejected XML load as a whole, and keep Tree's destructor from throwing（合入提交 `0ffae1c27067`）
@@ -118,21 +119,19 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 - [ros2/launch #1003](https://github.com/ros2/launch/pull/1003) — Reject invalid GroupAction boolean attributes（合入提交 `8ce45a8526ee`）
 - [ros-controls/ros2_control #3619](https://github.com/ros-controls/ros2_control/pull/3619) — Fix data race in overrun warning parameter（合入提交 `17e2c1a85452`）
 
-**待审（未合并）（23）**
+**待审（未合并）（21）**
 
 - [ros-controls/ros2_control #3831](https://github.com/ros-controls/ros2_control/pull/3831) — test_spawner_unspawner: synchronise on the spawner, not on /proc
 - [pollen-robotics/microduck #622](https://github.com/pollen-robotics/microduck/pull/622) — autod: don't brace a seated duck for backing
 - [iovisor/bcc #5606](https://github.com/iovisor/bcc/pull/5606) — SECURITY.md: add a private reporting path
 - [moveit/moveit2 #3989](https://github.com/moveit/moveit2/pull/3989) — moveit_setup_controllers: start from the robot model's default positions
 - [moveit/moveit2 #3988](https://github.com/moveit/moveit2/pull/3988) — rdf_loader: remove the empty robot_description parameter again
-- [BehaviorTree/BehaviorTree.CPP #1297](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1297) — minicoro: suppress the MSVC padding warning for _mco_fiber
 - [ros-controls/ros2_control #3811](https://github.com/ros-controls/ros2_control/pull/3811) — hardware_interface: take the shutdown locks in load order
 - [pollen-robotics/microduck #532](https://github.com/pollen-robotics/microduck/pull/532) — Let the pet worker read a recording instead of the mic
 - [ros2/rclcpp #3375](https://github.com/ros2/rclcpp/pull/3375) — Add a backlog test for the EventsCBGExecutor
 - [ros2/rclcpp #3370](https://github.com/ros2/rclcpp/pull/3370) — Unregister the RMW subscription callback before finalizing the handle
 - [ros2/rcl_logging #150](https://github.com/ros2/rcl_logging/pull/150) — Keep logging plugin loaded during process exit
 - [ros2/rmw_implementation #306](https://github.com/ros2/rmw_implementation/pull/306) — Keep RMW plugin loaded during process exit
-- [ros-controls/ros2_control #3691](https://github.com/ros-controls/ros2_control/pull/3691) — Fix data race on the notified_ flag in Handle
 - [ros-controls/ros2_control #3685](https://github.com/ros-controls/ros2_control/pull/3685) — controller_manager: bound the switch controller timeout by a deadline
 - [BehaviorTree/BehaviorTree.CPP #1217](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1217) — Halt the running branch before starting another asynchronous action
 - [moveit/moveit2 #3903](https://github.com/moveit/moveit2/pull/3903) — Give the MoveGroup move action an owned goal worker
@@ -144,8 +143,9 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 - [ros-controls/ros2_control #3629](https://github.com/ros-controls/ros2_control/pull/3629) — Silence the expected mode switch failure on hardware fault deactivation
 - [pollen-robotics/microduck #287](https://github.com/pollen-robotics/microduck/pull/287) — The clock bridge gets a reader, and states what its bound is worth
 
-**已关闭未合入（6）**
+**已关闭未合入（7）**
 
+- [ros-controls/ros2_control #3691](https://github.com/ros-controls/ros2_control/pull/3691) — Fix data race on the notified_ flag in Handle（2026-12-13 关闭，未合入）
 - [ros-controls/ros2_control_demos #1198](https://github.com/ros-controls/ros2_control_demos/pull/1198) — Add Linux SocketCAN differential-drive hardware example（2026-11-18 关闭，未合入）
 - [ros-controls/ros2_control #3744](https://github.com/ros-controls/ros2_control/pull/3744) — Accept parameter files that nest the namespace as a section（2026-11-03 关闭，未合入）
 - [ros-controls/ros2_control #3700](https://github.com/ros-controls/ros2_control/pull/3700) — Recover control loop from backward simulation time jumps（2026-10-22 关闭，未合入）

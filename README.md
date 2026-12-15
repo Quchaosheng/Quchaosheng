@@ -109,10 +109,10 @@ Robot Systems Software · Edge AI Inference Runtime · Linux Performance
 提交到其他开源项目、经过核对的贡献记录。登记表由人工维护，状态由只读工作流每周核对；合入、待审与关闭未合入分开列出。
 
 <!-- UPSTREAM:START -->
-> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-12-14T17:41:45Z。
+> 本段由 `.github/workflows/sync-upstream-contributions.yml` 只读生成，最近核对 2026-12-15T14:59:45Z。
 > 计数规则：只有当 PR 由 Quchaosheng 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。
 
-**已合入上游（16）**
+**已合入上游（18）**
 
 - [BehaviorTree/BehaviorTree.CPP #1297](https://github.com/BehaviorTree/BehaviorTree.CPP/pull/1297) — minicoro: suppress the MSVC padding warning for _mco_fiber（合入提交 `ddb041af0230`）
 - [pollen-robotics/microduck #432](https://github.com/pollen-robotics/microduck/pull/432) — mediad: date frames on the robot clock（合入提交 `1f24c194a727`）
@@ -124,9 +124,11 @@ Robot Systems Software · Edge AI Inference Runtime · Linux Performance
 - [ros2/rmw_zenoh #1074](https://github.com/ros2/rmw_zenoh/pull/1074) — Deserialize subscription payloads in place（合入提交 `678931f89c33`）
 - [eProsima/Fast-DDS #6558](https://github.com/eProsima/Fast-DDS/pull/6558) — Fix UDP send timeout for durations of one second or longer（合入提交 `0ad990cd56c5`）
 - [eProsima/Fast-DDS #6557](https://github.com/eProsima/Fast-DDS/pull/6557) — Fix a race that lets the payload pool registry hand out a null pool（合入提交 `e48948e1e91e`）
+- [torvalds/linux — tracing/osnoise: Don't start a kthread in timerlat user-space mode](https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com)（合入提交 `5f8554105545`）
 - [ros2/launch #1002](https://github.com/ros2/launch/pull/1002) — Preserve CTest target identity in JUnit results（合入提交 `58e2a722bed3`）
 - [ros2/launch #1004](https://github.com/ros2/launch/pull/1004) — Reject invalid executable boolean attributes（合入提交 `0b242cab44a5`）
 - [pollen-robotics/microduck #321](https://github.com/pollen-robotics/microduck/pull/321) — duck-sim: escape the updater TOML's backticks, and lint the script in CI（合入提交 `e5bd7ae7c72f`）
+- `torvalds/linux: sched/doc: add a preemption model overview`（合入提交 `80c2913d0a06`）
 - [pollen-robotics/microduck #295](https://github.com/pollen-robotics/microduck/pull/295) — duck-control: the shutdown mask clears input-voltage, and the span says which rail（合入提交 `b2c07766f21e`）
 - [ros2/launch #1003](https://github.com/ros2/launch/pull/1003) — Reject invalid GroupAction boolean attributes（合入提交 `8ce45a8526ee`）
 - [ros-controls/ros2_control #3619](https://github.com/ros-controls/ros2_control/pull/3619) — Fix data race in overrun warning parameter（合入提交 `17e2c1a85452`）

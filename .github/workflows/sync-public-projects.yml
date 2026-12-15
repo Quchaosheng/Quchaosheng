@@ -29,6 +29,7 @@ jobs:
             const start = '<!-- ALL_PROJECTS:START -->';
             const end = '<!-- ALL_PROJECTS:END -->';
             const coreProjects = new Set([
+              'det-embodied-rt',
               'embodied-agent-runtime',
               'RoboTraceOpt',
               'quard-star-riscv64-net',

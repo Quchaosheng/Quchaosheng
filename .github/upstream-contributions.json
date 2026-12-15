@@ -310,6 +310,23 @@
       "repo": "SurveyController/surveycore-py",
       "number": 5,
       "summary": "feat(reverse-fill): 支持多选题逐字回放"
+    },
+    {
+      "id": "torvalds/linux: tracing/osnoise: Don't start a kthread in timerlat user-space mode",
+      "kind": "linux-patch",
+      "repo": "torvalds/linux",
+      "commit": "5f855410554564ca05903979e6dab96e754d8773",
+      "label": "torvalds/linux — tracing/osnoise: Don't start a kthread in timerlat user-space mode",
+      "mailUrl": "https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com",
+      "summary": "tracing/osnoise: Don't start a kthread in timerlat user-space mode"
+    },
+    {
+      "id": "torvalds/linux: sched/doc: add a preemption model overview",
+      "kind": "linux-patch",
+      "repo": "torvalds/linux",
+      "commit": "80c2913d0a06c9b144be72f0b186734ce63c4044",
+      "label": "torvalds/linux — sched/doc: add a preemption model overview",
+      "summary": "sched/doc: add a preemption model overview"
     }
   ],
   "excluded": [
@@ -322,5 +339,9 @@
       ],
       "reason": "Not an engineering upstream project; the pull requests are closed and unmerged. Excluded from the registry rather than listed as contributions."
     }
+  ],
+  "authorEmails": [
+    "chaosheng.qu.linux@gmail.com",
+    "quchaosheng000406@163.com"
   ]
 }

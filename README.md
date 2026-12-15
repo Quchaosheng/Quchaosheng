@@ -7,13 +7,13 @@
 
 # 你好，我是渠超胜 | Quchaosheng
 
-**Robot Systems Developer**
+**C++ / Linux 系统软件工程师 · 端侧 AI 推理与性能优化**
 
-Deterministic task runtimes · Cross-layer observability · RISC-V systems
+Robot Systems Software · Edge AI Inference Runtime · Linux Performance
 
 <p>
-  <a href="https://github.com/Quchaosheng/embodied-agent-runtime"><img src="https://img.shields.io/badge/Runtime-Embodied_Agent_Runtime-3558A8?style=flat-square" alt="Embodied Agent Runtime"></a>
-  <a href="https://github.com/Quchaosheng/RoboTraceOpt"><img src="https://img.shields.io/badge/Tracing-RoboTraceOpt-6F42C1?style=flat-square" alt="RoboTraceOpt"></a>
+  <a href="https://github.com/Quchaosheng/det-embodied-rt"><img src="https://img.shields.io/badge/Runtime-det--embodied--rt-1F6FEB?style=flat-square" alt="det-embodied-rt"></a>
+  <a href="https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate"><img src="https://img.shields.io/badge/Tracing-RoboTraceOpt_v3-6F42C1?style=flat-square" alt="RoboTraceOpt v3"></a>
   <a href="https://quchaosheng.github.io/"><img src="https://img.shields.io/badge/Notes-技术笔记-2F6F68?style=flat-square" alt="Technical notes"></a>
 </p>
 
@@ -30,16 +30,27 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 
 ---
 
-我做机器人系统软件，关注三件最不应该模糊的事：**任务如何确定地执行、异常如何被证据定位、系统边界如何被验证**。
+我做机器人系统软件与端侧推理运行时，关注三件最不应该模糊的事：**动作如何按时被用、异常如何被证据定位、系统边界如何被验证**。
+
+- 推理运行时：把低频策略推理（ACT 100×14 动作块）与 1 kHz 控制放进同一套时间契约——按实际应用时刻选步、过期整块拒收、超时 fail-closed，并用开环时间线与闭环仿真将延迟和观测年龄量出来。
+- 跨层可观测性：关联应用、ROS 2、Linux/eBPF 与 CAN 证据；证据不足时拒绝给出诊断结论。
+- 系统边界验证：从 RISC-V 多 hart 隔离到故障探针，区分配置声明、软件证据与硬件证据；未上板/未实测的结论明确留白。
 
 ## 能力重点
 
-- **确定性任务运行时：** 用固定工作流、截止时间、取消/恢复语义和设备确认约束任务执行。
-- **跨层可观测性：** 关联 ROS 2、Linux/eBPF 与 CAN 证据；证据不足时拒绝给出诊断结论。
-- **系统边界验证：** 从 RISC-V 多 hart 隔离到故障探针，区分配置声明、软件证据与硬件证据。
-- **工程栈：** C、C++、ROS 2、Linux、SocketCAN、eBPF、RISC-V；Python 主要用于编排、验证与工程工具。重视可复现测试和明确的验证边界。
+- **端侧推理运行时：** C++20 时间契约与执行安全、ACT 100×14 动作块、ONNX 导出与 C++ ORT 一致性、分阶段剖析、静态显存与三缓冲交接；TensorRT / Orin 路径代码与板端脚本就绪，本机未链接/未运行。
+- **确定性任务运行时：** 用固定工作流、截止时间、取消/恢复语义和设备确认约束任务执行；验证器给出 `confirmed` / `refuted` / `insufficient_evidence` 三态结论。
+- **跨层可观测性：** 关联 ROS 2、Linux/eBPF 与 CAN 证据；样本不足、丢事件或跨钟源残差超限时返回 `InsufficientEvidence`，不硬给根因。
+- **系统边界验证：** 从 RISC-V 多 hart 隔离到故障探针，区分配置声明、软件证据与硬件证据；真机、物理 CAN、硬件 PMU 与 GPU 对时等未验证项单独标注。
+- **工程栈：** C / C++17/20 / Python、Linux、ROS 2、ONNX Runtime、TensorRT、CUDA、CMake、SocketCAN、eBPF、RISC-V。重视可复现测试和明确的验证边界。
 
 ## 核心项目
+
+### [det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)
+
+具身端侧推理运行时：把「低频策略推理」与「高频硬实时控制」放进同一颗 SoC，并让每一层可判定——显存规划可复现、持续供给的有效动作路径零堆分配、按实际应用时刻选步、跨块切换有界、到期/超时必然 fail-closed。<br>
+已接入公开 LeRobot ACT 100×14（20 ms/步、2 s/块、hold=0）：C++ ORT CPU parity max_abs 4.77e-7 / 7.45e-7（tol 1e-3）、bench P50 51.7 ms / P99 56.1 ms（x86 CPU 示例）、5 s live 有效动作 98.4–99.1%；本机 37 组 / 470 条 CHECK + ACT adapter 64 条 CHECK 全绿。TensorRT / Orin 板端路径代码与 00→06 runbook 就绪，本机未链接、未实测。<br>
+`C++20` · `ONNX Runtime` · `TensorRT (板端路径，未实测)` · `ACT 100×14` · `时间契约`
 
 ### [workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)
 
@@ -54,8 +65,9 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 
 ### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt)
 
-关联 RuntimeEvent、ROS 2 tracing 与 Linux 运行时证据，构建可审计的跨层诊断和受约束配置优化流程。<br>
-`ROS 2` · `Linux tracing` · `eBPF` · `evidence graph` · `Python`
+关联 RuntimeEvent、ROS 2 tracing 与 Linux 运行时证据，构建可审计的跨层诊断和受约束配置优化流程；证据不足时拒绝下诊断结论。<br>
+公开 `main` 为 Python / ROS 2 Humble 流程；另在 [`v3-causal-gate`](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate) 分支发布 C++20 实验原型：单帧 7 跳因果 DAG、乱序重排、P99.99 次序统计量门禁（样本不足/丢事件/跨钟源残差超限 → `InsufficientEvidence`，退出码 2）、四分支 CLI，本机 28 项断言 / 8 组全绿；真实 eBPF/PMU 采集因无 root 权限被 EPERM 阻塞，未实测。<br>
+`ROS 2` · `Linux tracing` · `eBPF` · `evidence graph` · `C++20 (v3 分支)`
 
 ### [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net)
 
@@ -161,7 +173,9 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 
 <p>
   <img src="https://img.shields.io/badge/C-Systems-A8B9CC?style=flat-square&logo=c&logoColor=111111" alt="C systems programming">
-  <img src="https://img.shields.io/badge/C++-17-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17">
+  <img src="https://img.shields.io/badge/C++-17/20-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++17/20">
+  <img src="https://img.shields.io/badge/ONNX_Runtime-Execution-005CED?style=flat-square" alt="ONNX Runtime">
+  <img src="https://img.shields.io/badge/TensorRT-Target_Board-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT target board">
   <img src="https://img.shields.io/badge/ROS_2-Jazzy_%7C_Humble-22314E?style=flat-square&logo=ros&logoColor=white" alt="ROS 2 Jazzy and Humble">
   <img src="https://img.shields.io/badge/Linux-Systems-FCC624?style=flat-square&logo=linux&logoColor=111111" alt="Linux systems">
   <img src="https://img.shields.io/badge/CMake-Build-064F8C?style=flat-square&logo=cmake&logoColor=white" alt="CMake">
@@ -174,6 +188,8 @@ Deterministic task runtimes · Cross-layer observability · RISC-V systems
 ## 工程记录
 
 - [技术笔记与项目记录](https://quchaosheng.github.io/)
+- det-embodied-rt：[ACT 后端与实测](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/ACT-BACKEND.md) · [动作时间契约](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/ACTION-CONTRACT.md)
+- RoboTraceOpt：[v3 证据门禁分支](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate) · [设计说明](https://github.com/Quchaosheng/RoboTraceOpt/blob/v3-causal-gate/docs/DESIGN.md)
 - [ROS 2 task runtime architecture](https://github.com/Quchaosheng/embodied-agent-runtime#runtime-architecture)
 - [RISC-V64 system architecture and QEMU evidence](https://github.com/Quchaosheng/quard-star-riscv64-net#system-architecture)
 - [Workbench task verification and replay](https://github.com/Quchaosheng/workbench-mobile-home-robot#why-workbench)

@@ -145,11 +145,14 @@ function classifyMainlineCommit(record, commit, authorEmail) {
   }
 
   const email = commit.commit && commit.commit.author && commit.commit.author.email;
-  if (email && authorEmail && email.toLowerCase() !== String(authorEmail).toLowerCase()) {
+  const allowedEmails = (Array.isArray(authorEmail) ? authorEmail : [authorEmail])
+    .filter(Boolean)
+    .map((value) => String(value).toLowerCase());
+  if (email && allowedEmails.length && !allowedEmails.includes(email.toLowerCase())) {
     return {
       ...base,
       status: STATUS.NOT_COUNTED,
-      reason: `mainline commit author is ${email}, not ${authorEmail}`,
+      reason: `mainline commit author is ${email}, not ${allowedEmails.join(' / ')}`,
     };
   }
 
@@ -473,7 +476,7 @@ async function main({ argv = process.argv.slice(2), env = process.env, cwd = pro
   const result = await resolveContributions({
     registry,
     author: registry.author,
-    authorEmail: registry.authorEmail,
+    authorEmail: registry.authorEmails || registry.authorEmail,
     cache,
     now: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     searchPullRequests: client.searchPullRequests,

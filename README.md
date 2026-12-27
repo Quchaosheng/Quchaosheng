@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/profile-banner.png" alt="渠超胜 Quchaosheng — C++ / Linux systems engineer building deterministic edge inference runtimes for embodied robots" width="100%">
+  <img src="assets/profile-banner.png" alt="渠超胜 Quchaosheng — C++ / Linux systems engineer building deterministic runtime for Robot-Use Agents" width="100%">
 
   <p>
     <a href="https://quchaosheng.github.io/"><img src="https://img.shields.io/badge/Website-quchaosheng.github.io-2E6549?style=flat-square" alt="个人网站"></a>
@@ -7,15 +7,15 @@
   </p>
 
   <p>
-    <strong>C++ / Linux 系统软件工程师 · 机器人端侧推理运行时</strong><br>
-    把低频 ACT 策略推理接进 1 kHz 控制；让动作按时可用，让故障有据可查。
+    <strong>C++ / Linux 系统软件工程师 · Robot-Use Agent 执行运行时</strong><br>
+    模型负责提议，运行时负责边界：有界调度、期限、取消确认与可审计终态。
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/C_%2F_C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C / C++">
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
     <img src="https://img.shields.io/badge/Linux-1F2937?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux">
     <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2">
-    <img src="https://img.shields.io/badge/ONNX_Runtime-1F6FEB?style=for-the-badge" alt="ONNX Runtime">
     <img src="https://img.shields.io/badge/eBPF-334155?style=for-the-badge" alt="eBPF">
     <img src="https://img.shields.io/badge/RISC--V-283272?style=for-the-badge&logo=riscv&logoColor=white" alt="RISC-V">
   </p>
@@ -23,23 +23,30 @@
 
 ## 代表项目
 
-<p align="center">
-  <a href="https://github.com/Quchaosheng/embodied-agent-runtime"><img src="assets/demo-x5-live.png" width="48%" alt="Embodied Agent Runtime — X5 live camera input"></a>
-  <a href="https://github.com/Quchaosheng/quard-star-riscv64-net"><img src="assets/demo-quard-qemu.png" width="48%" alt="quard-star-riscv64-net — QEMU M8 acceptance evidence"></a>
-</p>
+### [det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)
 
-- **[det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)** — 端侧推理运行时：把 ACT 100×14 策略推理接进 1 kHz 控制，按应用时刻选步、过期块拒收、超时 fail-closed。  
-  <sub>x86 CPU 实测 P50 51.7 ms / P99 56.1 ms · C++ ORT parity ≤ 7.5e-7 · TensorRT/Orin 路径尚未上板</sub>
-- **[workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)** — 证据优先的移动家庭机器人任务运行时：约束动作边界、记录可回放事件，验证证据不足时 fail-closed。  
-  <sub>Python · C · ANTLR</sub>
-- **[RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt)** — 跨层 tracing 与证据门禁：关联 ROS 2 / Linux / CAN 证据，证据不足时返回 `InsufficientEvidence`，不猜根因。  
-  <sub><a href="https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate">v3-causal-gate</a>：C++20/eBPF 原型 · 7 跳因果 DAG · P99.99 次序门禁 · 真实 eBPF/PMU 采集未实测</sub>
-- **[embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime)** — 确定性 ROS 2 任务运行时：固定工作流、截止时间、不可绕过的取消与设备 ACK。  
-  <sub>C++17 · BehaviorTree.CPP · SocketCAN · 11 packages / 123 GoogleTest + 27 pytest</sub>
-- **[quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net)** — RISC-V64 7-hart SMP 内核 + 独立 FreeRTOS trusted hart；OpenSBI domain/PMP 双向隔离由 fault probe 验证。  
-  <sub>C · OpenSBI · RISC-V · QEMU</sub>
+C++20 跨环境智能体执行运行时（CUA + RUA）：把上层提议的技能与后端的实际执行隔开，统一有界队列、期限、去重、取消确认、失败隔离和终态审计；旧 ACT/ORT 推理与 RTC 时间契约保留为可选执行后端。  
+**验证与边界**：SkillRuntime 17 组 / 798 条 CHECK，ACT 路径 x86 CPU P50 51.7 ms / P99 56.1 ms；当前仅有确定性 fake backend 单测，未接真实模型、浏览器/桌面或机器人硬件。
 
-[全部项目与验证记录 →](https://quchaosheng.github.io/projects/)
+### [workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)
+
+Workbench / VORA Home Robot — Robot-Use Agent 平台：模型根据观测和历史只提议下一步受限工具调用，`ToolRegistry` / `PolicyValidator` 决定是否允许执行，独立观测与验证器给出 `confirmed` / `refuted` / `insufficient_evidence`，模型不能自己宣告完成。  
+**组成与边界**：Python 证据面（追加式事件库、世界模型、回放、看板）+ C++/ROS 2 执行面；三仓联动 RUA/CUA Console 已用 scripted provider 跑通，尚无实机闭环、真实模型成功率或真机证据。
+
+### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate)
+
+机器人 / 智能体跨层性能分析与诊断，当前主工作在 `v3-causal-gate` 分支。Agent 阶段 NDJSON 时间线按 `run_id` / `step_id` / `action_id` / `observation_id` 关联 `plan → validate → dispatch → execute → observe → verify`，缺失阶段明确标 `missing`、不补 0；保留旧 7 跳控制链的因果 DAG、来源门禁与 Perfetto 导出。  
+**验证与边界**：40 项断言 / 9 组、Agent 时间线 CLI 11/11（格式 fixture）；真实 eBPF / PMU 加载与 Orin 采集未完成。
+
+### [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime)
+
+受任务契约约束的 ROS 2 运行时：规则、模型输入和视觉触发器只能提交白名单固定工作流，不能直接发送 CAN 命令；包含 BehaviorTree.CPP 编排、嵌套 Action、SocketCAN 设备桥接、诊断与 SQLite 任务历史。  
+**验证与边界**：X5 / ARM64 原生运行、UVC ArUco 与双向 CANable 通信已验证；执行器运动与硬件急停不在已验证范围。
+
+### [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net)
+
+QEMU quard-star 机器上的 C 语言 RISC-V64 SMP 操作系统：7 个普通 hart 运行 SMP 内核，独立 FreeRTOS trusted hart 负责可信运行时；OpenSBI domain 配置 PMP 权限，VirtIO block/net、FatFs 与 TCP/IP 子集支撑完整 M8 QEMU/TAP 验收。  
+**验证与边界**：PMP 双向访问拒绝由 QEMU fault probe 验证；真实芯片、DMA 隔离与物理时序未验证。
 
 ## 开源贡献
 
@@ -52,7 +59,7 @@
 ## 技术笔记
 
 - [quchaosheng.github.io](https://quchaosheng.github.io/) — Linux kernel、ROS 2、嵌入式系统与机器人系统的工程记录。
-- 设计文档：[动作时间契约](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/ACTION-CONTRACT.md) · [ACT 后端实测](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/ACT-BACKEND.md) · [RoboTraceOpt v3](https://github.com/Quchaosheng/RoboTraceOpt/blob/v3-causal-gate/docs/DESIGN.md) · [RISC-V64 架构](https://github.com/Quchaosheng/quard-star-riscv64-net#system-architecture)
+- 设计文档：[SkillRuntime 协议](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/SKILL-PROTOCOL.md) · [Robot-Use Agent 架构](https://github.com/Quchaosheng/workbench-mobile-home-robot/blob/main/docs/architecture/robot-use-agent.md) · [Agent 阶段时间线](https://github.com/Quchaosheng/RoboTraceOpt/blob/v3-causal-gate/docs/AGENT-TRACE.md) · [RISC-V64 QEMU 边界](https://github.com/Quchaosheng/quard-star-riscv64-net/blob/main/docs/limitations.md)
 
 <div align="center">
   <sub>Build the boundary. Trace the failure. Keep the evidence.</sub>

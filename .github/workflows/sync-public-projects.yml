@@ -106,7 +106,7 @@ jobs:
 
             const block = [
               start,
-              projects.length ? projects.join('\n\n') : '<p>暂无其他公开项目</p>',
+              projects.length ? projects.join('\n') : '<p>暂无其他公开项目</p>',
               end,
             ].join('\n');
 

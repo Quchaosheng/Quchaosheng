@@ -19,7 +19,7 @@ C++ / Linux 系统软件工程师，专注机器人端侧推理运行时与系�
 
 ### [det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt) <sub>EDGE INFERENCE RUNTIME</sub>
 
-把低频 ACT/VLA 策略推理接到 1 kHz 控制，并用同一套时间契约约束每一步：按实际应用时刻选步、过期动作块整块拒收、超时 fail-closed。  
+把低频 ACT 策略推理接到 1 kHz 控制，并用同一套时间契约约束每一步：按实际应用时刻选步、过期动作块整块拒收、超时 fail-closed。  
 **x86 CPU 实测**：P50 51.7 ms / P99 56.1 ms · C++ ORT parity `max_abs ≤ 7.5e-7` · 5 s live 有效动作 98.4–99.1%。  
 `C++20` · `ONNX Runtime` · `ACT 100×14` · TensorRT/Orin 路径代码就绪，尚未上板
 

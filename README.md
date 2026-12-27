@@ -23,6 +23,11 @@
 
 ## 代表项目
 
+<p align="center">
+  <a href="https://github.com/Quchaosheng/embodied-agent-runtime"><img src="assets/demo-x5-live.png" width="48%" alt="Embodied Agent Runtime — X5 live camera input"></a>
+  <a href="https://github.com/Quchaosheng/quard-star-riscv64-net"><img src="assets/demo-quard-qemu.png" width="48%" alt="quard-star-riscv64-net — QEMU M8 acceptance evidence"></a>
+</p>
+
 - **[det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)** — 端侧推理运行时：把 ACT 100×14 策略推理接进 1 kHz 控制，按应用时刻选步、过期块拒收、超时 fail-closed。  
   <sub>x86 CPU 实测 P50 51.7 ms / P99 56.1 ms · C++ ORT parity ≤ 7.5e-7 · TensorRT/Orin 路径尚未上板</sub>
 - **[workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)** — 证据优先的移动家庭机器人任务运行时：约束动作边界、记录可回放事件，验证证据不足时 fail-closed。  

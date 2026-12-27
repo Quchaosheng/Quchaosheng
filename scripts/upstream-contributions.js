@@ -343,23 +343,30 @@ function sortEntries(a, b) {
 }
 
 function renderSection({ entries, checkedAt, author, staleCount = 0 }) {
+  const countOf = (status) => entries.filter((entry) => entry.status === status).length;
+  const notCounted = entries
+    .filter((entry) => !GROUPS.some((group) => group.status === entry.status))
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const counts = [
+    `已合入 ${countOf(STATUS.MERGED)}`,
+    `待审 ${countOf(STATUS.PENDING)}`,
+    `已关闭 ${countOf(STATUS.CLOSED)}`,
+  ];
+  if (notCounted.length > 0) counts.push(`不计入 ${notCounted.length}`);
+
   const lines = [MARKERS.start];
-  lines.push(
-    `> 本段由 \`.github/workflows/sync-upstream-contributions.yml\` 只读生成，最近核对 ${checkedAt}。`,
-  );
-  lines.push(
-    `> 计数规则：只有当 PR 由 ${author} 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；` +
-      'fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。',
-  );
+  lines.push(`<sub>最近核对 ${checkedAt} · 只读同步</sub>`);
   if (staleCount > 0) {
-    lines.push(`> 本次有 ${staleCount} 条记录因 API 失败保留了上次状态，已标记为过期。`);
+    lines.push('');
+    lines.push(`> **状态过期：** 本次有 ${staleCount} 条记录因 API 失败保留了上次状态。`);
   }
   lines.push('');
+  lines.push('<details>');
+  lines.push(`<summary><strong>${counts.join(' · ')}</strong> — 展开明细</summary>`);
+  lines.push('');
 
-  const used = new Set();
   for (const group of GROUPS) {
     const groupEntries = entries.filter((entry) => entry.status === group.status).sort(sortEntries);
-    groupEntries.forEach(() => used.add(group.status));
     lines.push(`**${group.label}（${groupEntries.length}）**`);
     lines.push('');
     if (groupEntries.length === 0) {
@@ -370,9 +377,6 @@ function renderSection({ entries, checkedAt, author, staleCount = 0 }) {
     lines.push('');
   }
 
-  const notCounted = entries
-    .filter((entry) => !GROUPS.some((group) => group.status === entry.status))
-    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
   if (notCounted.length > 0) {
     lines.push(`**不计入（${notCounted.length}）**`);
     lines.push('');
@@ -380,6 +384,12 @@ function renderSection({ entries, checkedAt, author, staleCount = 0 }) {
     lines.push('');
   }
 
+  lines.push(
+    `**计数规则**：只有当 PR 由 ${author} 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；` +
+      'fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。',
+  );
+  lines.push('');
+  lines.push('</details>');
   lines.push(MARKERS.end);
   return lines.join('\n');
 }

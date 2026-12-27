@@ -94,13 +94,7 @@ jobs:
                 const stackMarkup = stack
                   .map((item) => `<code>${escapeHtml(item)}</code>`)
                   .join(' · ');
-                return [
-                  '<details>',
-                  `<summary><a href="${repo.html_url}"><strong>${escapeHtml(repo.name)}</strong></a></summary>`,
-                  `<br>${escapeHtml(summary)}<br>`,
-                  stackMarkup,
-                  '</details>',
-                ].join('\n');
+                return `- [**${escapeHtml(repo.name)}**](${repo.html_url}) — ${escapeHtml(summary)}<br><sub>${stackMarkup}</sub>`;
               }),
             );
 

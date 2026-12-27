@@ -380,6 +380,8 @@ test('the rendered block separates the three states, links sources, and records 
   assert.match(section, /https:\/\/github\.com\/ros2\/launch\/pull\/1002/);
   assert.match(section, /58e2a722aaaa/);
   assert.match(section, /最近核对 2026-11-30T00:00:00Z/);
+  assert.match(section, /<details>/);
+  assert.match(section, /<summary><strong>已合入 1 · 待审 1 · 已关闭 1 · 不计入 1<\/strong>/);
   assert.match(section, /2026-10-21 关闭，未合入/);
   assert.match(section, /target repository belongs to the author/);
   assert.equal(section.startsWith(MARKERS.start), true);

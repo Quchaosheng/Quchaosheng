@@ -40,8 +40,8 @@ Workbench / VORA Home Robot — Robot-Use Agent 平台：模型根据观测和�
 
 ### [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime)
 
-受任务契约约束的 ROS 2 运行时：规则、模型输入和视觉触发器只能提交白名单固定工作流，不能直接发送 CAN 命令；包含 BehaviorTree.CPP 编排、嵌套 Action、SocketCAN 设备桥接、诊断与 SQLite 任务历史。  
-**验证与边界**：X5 / ARM64 原生运行、UVC ArUco 与双向 CANable 通信已验证；执行器运动与硬件急停不在已验证范围。
+受任务契约约束的 ROS 2 运行时：规则、模型输入和视觉触发器只能提交白名单固定工作流，不能直接发送 CAN 命令；包含 BehaviorTree.CPP 编排、嵌套 Action、SocketCAN 设备桥接、诊断与 SQLite 任务历史，X5 上已验证 UVC ArUco 与双 CANable 通信。  
+**验证与边界**：11 packages；283 GoogleTest + 134 pytest；原生 X5/ARM64 运行已验证，执行器运动与硬件急停不在已验证范围。
 
 ### [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net)
 

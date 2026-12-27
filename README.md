@@ -49,7 +49,7 @@ C++ / Linux 系统软件工程师，专注机器人端侧推理运行时与系�
 由只读工作流每周复核；这里只列维护者已合入的改动，Linux 以主线提交为准。
 
 <!-- UPSTREAM:START -->
-<sub>最近核对 2026-12-27T07:18:29Z · 只读同步</sub>
+<sub>最近核对 2026-12-27T08:32:42Z · 只读同步</sub>
 
 <details>
 <summary><strong>18 项已合入上游</strong> · 展开列表</summary>
@@ -64,11 +64,11 @@ C++ / Linux 系统软件工程师，专注机器人端侧推理运行时与系�
 - [ros2/rmw_zenoh #1074](https://github.com/ros2/rmw_zenoh/pull/1074) — Deserialize subscription payloads in place（合入提交 `678931f89c33`）
 - [eProsima/Fast-DDS #6558](https://github.com/eProsima/Fast-DDS/pull/6558) — Fix UDP send timeout for durations of one second or longer（合入提交 `0ad990cd56c5`）
 - [eProsima/Fast-DDS #6557](https://github.com/eProsima/Fast-DDS/pull/6557) — Fix a race that lets the payload pool registry hand out a null pool（合入提交 `e48948e1e91e`）
-- [torvalds/linux — tracing/osnoise: Don't start a kthread in timerlat user-space mode](https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com) — tracing/osnoise: Don't start a kthread in timerlat user-space mode（合入提交 `5f8554105545`）
+- [torvalds/linux — tracing/osnoise: Don't start a kthread in timerlat user-space mode](https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com)（合入提交 `5f8554105545`）
 - [ros2/launch #1002](https://github.com/ros2/launch/pull/1002) — Preserve CTest target identity in JUnit results（合入提交 `58e2a722bed3`）
 - [ros2/launch #1004](https://github.com/ros2/launch/pull/1004) — Reject invalid executable boolean attributes（合入提交 `0b242cab44a5`）
 - [pollen-robotics/microduck #321](https://github.com/pollen-robotics/microduck/pull/321) — duck-sim: escape the updater TOML's backticks, and lint the script in CI（合入提交 `e5bd7ae7c72f`）
-- `torvalds/linux: sched/doc: add a preemption model overview` — sched/doc: add a preemption model overview（合入提交 `80c2913d0a06`）
+- `torvalds/linux: sched/doc: add a preemption model overview`（合入提交 `80c2913d0a06`）
 - [pollen-robotics/microduck #295](https://github.com/pollen-robotics/microduck/pull/295) — duck-control: the shutdown mask clears input-voltage, and the span says which rail（合入提交 `b2c07766f21e`）
 - [ros2/launch #1003](https://github.com/ros2/launch/pull/1003) — Reject invalid GroupAction boolean attributes（合入提交 `8ce45a8526ee`）
 - [ros-controls/ros2_control #3619](https://github.com/ros-controls/ros2_control/pull/3619) — Fix data race in overrun warning parameter（合入提交 `17e2c1a85452`）

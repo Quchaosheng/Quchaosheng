@@ -342,52 +342,26 @@ function sortEntries(a, b) {
   return time(b).localeCompare(time(a));
 }
 
-function renderSection({ entries, checkedAt, author, staleCount = 0 }) {
-  const countOf = (status) => entries.filter((entry) => entry.status === status).length;
-  const notCounted = entries
-    .filter((entry) => !GROUPS.some((group) => group.status === entry.status))
-    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const counts = [
-    `已合入 ${countOf(STATUS.MERGED)}`,
-    `待审 ${countOf(STATUS.PENDING)}`,
-    `已关闭 ${countOf(STATUS.CLOSED)}`,
-  ];
-  if (notCounted.length > 0) counts.push(`不计入 ${notCounted.length}`);
-
+function renderSection({ entries, checkedAt }) {
+  // Pending and closed records stay in the registry/state for verification,
+  // but only merged work is published on the public profile.
+  const merged = entries.filter((entry) => entry.status === STATUS.MERGED).sort(sortEntries);
+  const staleMerged = merged.filter((entry) => entry.stale).length;
   const lines = [MARKERS.start];
   lines.push(`<sub>最近核对 ${checkedAt} · 只读同步</sub>`);
-  if (staleCount > 0) {
+  if (staleMerged > 0) {
     lines.push('');
-    lines.push(`> **状态过期：** 本次有 ${staleCount} 条记录因 API 失败保留了上次状态。`);
+    lines.push(`> **状态过期：** 本次有 ${staleMerged} 条已合入记录保留了上次状态。`);
   }
   lines.push('');
   lines.push('<details>');
-  lines.push(`<summary><strong>${counts.join(' · ')}</strong> — 展开明细</summary>`);
+  lines.push(`<summary><strong>${merged.length} 项已合入上游</strong> · 展开列表</summary>`);
   lines.push('');
-
-  for (const group of GROUPS) {
-    const groupEntries = entries.filter((entry) => entry.status === group.status).sort(sortEntries);
-    lines.push(`**${group.label}（${groupEntries.length}）**`);
-    lines.push('');
-    if (groupEntries.length === 0) {
-      lines.push('- 暂无');
-    } else {
-      for (const entry of groupEntries) lines.push(renderEntry(entry));
-    }
-    lines.push('');
+  if (merged.length === 0) {
+    lines.push('- 暂无');
+  } else {
+    for (const entry of merged) lines.push(renderEntry(entry));
   }
-
-  if (notCounted.length > 0) {
-    lines.push(`**不计入（${notCounted.length}）**`);
-    lines.push('');
-    for (const entry of notCounted) lines.push(renderEntry(entry));
-    lines.push('');
-  }
-
-  lines.push(
-    `**计数规则**：只有当 PR 由 ${author} 提出、目标仓库不属于该账号、且不是自行合并时才计为上游贡献；` +
-      'fork 内自提 PR、本地分支和自行合并的 fork PR 一律不计。Linux 提交以邮件列表与主线提交为准，不假设 GitHub PR。',
-  );
   lines.push('');
   lines.push('</details>');
   lines.push(MARKERS.end);
@@ -513,7 +487,8 @@ async function main({ argv = process.argv.slice(2), env = process.env, cwd = pro
   fs.writeFileSync(statePath, `${JSON.stringify(stateFromResult(result), null, 2)}\n`);
 
   const counts = GROUPS.map((group) => `${group.label}=${result.entries.filter((entry) => entry.status === group.status).length}`);
-  log(`rendered ${result.entries.length} record(s): ${counts.join(', ')}; stale=${result.failures.length}`);
+  const merged = result.entries.filter((entry) => entry.status === STATUS.MERGED).length;
+  log(`verified ${result.entries.length} record(s): ${counts.join(', ')}; rendered ${merged} merged; stale=${result.failures.length}`);
   if (result.failures.length > 0) log(`stale records kept from cache: ${result.failures.join(', ')}`);
 
   return { result, section, written: updated !== readme };

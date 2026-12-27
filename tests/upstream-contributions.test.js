@@ -334,8 +334,23 @@ test('an API failure keeps the previous status and marks the record stale', asyn
   assert.equal(launch.lastVerified, '2026-11-20T00:00:00Z');
   assert.match(launch.staleReason, /rate limit/);
   assert.ok(result.failures.includes('ros2/launch#1002'));
+});
 
-  const rendered = renderSection({ entries: result.entries, checkedAt: result.checkedAt, author: AUTHOR, staleCount: result.failures.length });
+test('a stale merged contribution is flagged with its last verification time', () => {
+  const entries = [
+    {
+      id: 'ros2/launch#1002',
+      repo: 'ros2/launch',
+      number: 1002,
+      status: STATUS.MERGED,
+      mergeCommit: '58e2a722aaaa',
+      summary: 'Preserve CTest target identity in JUnit results',
+      stale: true,
+      lastVerified: '2026-11-20T00:00:00Z',
+    },
+  ];
+
+  const rendered = renderSection({ entries, checkedAt: '2026-11-30T00:00:00Z' });
   assert.match(rendered, /状态过期/);
   assert.match(rendered, /2026-11-20T00:00:00Z/);
 });
@@ -363,7 +378,7 @@ test('an inaccessible record with no cache is reported, not silently dropped', a
 // Rendering
 // ---------------------------------------------------------------------------
 
-test('the rendered block separates the three states, links sources, and records the checked time', () => {
+test('the rendered block lists only merged upstream work and records the checked time', () => {
   const entries = [
     { id: 'ros2/launch#1002', repo: 'ros2/launch', number: 1002, status: STATUS.MERGED, mergeCommit: '58e2a722aaaa', summary: 'Preserve CTest target identity in JUnit results' },
     { id: 'ros2/rclcpp#3375', repo: 'ros2/rclcpp', number: 3375, status: STATUS.PENDING, summary: 'Add a backlog test for the EventsCBGExecutor' },
@@ -371,19 +386,14 @@ test('the rendered block separates the three states, links sources, and records 
     { id: `${AUTHOR}/ros2_control#1`, repo: `${AUTHOR}/ros2_control`, number: 1, status: STATUS.NOT_COUNTED, reason: 'target repository belongs to the author' },
   ];
 
-  const section = renderSection({ entries, checkedAt: '2026-11-30T00:00:00Z', author: AUTHOR });
+  const section = renderSection({ entries, checkedAt: '2026-11-30T00:00:00Z' });
 
-  assert.match(section, /已合入上游（1）/);
-  assert.match(section, /待审（未合并）（1）/);
-  assert.match(section, /已关闭未合入（1）/);
-  assert.match(section, /不计入（1）/);
+  assert.match(section, /1 项已合入上游/);
   assert.match(section, /https:\/\/github\.com\/ros2\/launch\/pull\/1002/);
   assert.match(section, /58e2a722aaaa/);
   assert.match(section, /最近核对 2026-11-30T00:00:00Z/);
   assert.match(section, /<details>/);
-  assert.match(section, /<summary><strong>已合入 1 · 待审 1 · 已关闭 1 · 不计入 1<\/strong>/);
-  assert.match(section, /2026-10-21 关闭，未合入/);
-  assert.match(section, /target repository belongs to the author/);
+  assert.doesNotMatch(section, /待审|已关闭|不计入|rclcpp|vision_opencv|target repository belongs to the author/);
   assert.equal(section.startsWith(MARKERS.start), true);
   assert.equal(section.endsWith(MARKERS.end), true);
 });

@@ -46,6 +46,22 @@ const MAX_SUMMARY = 110;
 const SEARCH_PER_PAGE = 100;
 const SEARCH_MAX_PAGES = 20;
 
+// The public profile is a robotics/systems portfolio. Other accepted upstream
+// work stays in the registry and state for auditing, but is not published here.
+// Linux is kept for the real-time/tracing work that underpins the runtime story.
+const PROFILE_UPSTREAM_OWNERS = new Set([
+  'ros2',
+  'ros-controls',
+  'behaviortree',
+  'moveit',
+  'pollen-robotics',
+  'eprosima',
+  'ros-perception',
+  'ros-planning',
+  'ros-drivers',
+]);
+const PROFILE_UPSTREAM_REPOS = new Set(['torvalds/linux']);
+
 // ---------------------------------------------------------------------------
 // Pure helpers
 // ---------------------------------------------------------------------------
@@ -342,28 +358,50 @@ function sortEntries(a, b) {
   return time(b).localeCompare(time(a));
 }
 
-function renderSection({ entries, checkedAt }) {
+function upstreamProject(entry) {
+  const repo = entry.kind === 'linux-patch'
+    ? 'torvalds/linux'
+    : entry.repo || String(entry.id).split('#')[0];
+  const [owner, name] = repo.split('/');
+  // The ROS 2 repositories belong to one upstream project in the profile view.
+  if (owner === 'ros2') {
+    return { key: 'ros2', label: 'ROS 2', url: 'https://github.com/ros2', repo };
+  }
+  if (repo === 'torvalds/linux') {
+    return { key: repo, label: 'Linux', url: 'https://github.com/torvalds/linux', repo };
+  }
+  return { key: repo.toLowerCase(), label: name || repo, url: `https://github.com/${repo}`, repo };
+}
+
+function isProfileUpstream(project) {
+  const [owner] = project.repo.toLowerCase().split('/');
+  return PROFILE_UPSTREAM_OWNERS.has(owner) || PROFILE_UPSTREAM_REPOS.has(project.repo.toLowerCase());
+}
+
+function renderSection({ entries }) {
   // Pending and closed records stay in the registry/state for verification,
-  // but only merged work is published on the public profile.
-  const merged = entries.filter((entry) => entry.status === STATUS.MERGED).sort(sortEntries);
-  const staleMerged = merged.filter((entry) => entry.stale).length;
+  // but the public profile only names robotics-related projects with merged work.
+  const projects = new Map();
+  for (const entry of entries) {
+    if (entry.status !== STATUS.MERGED) continue;
+    const project = upstreamProject(entry);
+    if (!isProfileUpstream(project)) continue;
+    const current = projects.get(project.key);
+    if (current) current.count += 1;
+    else projects.set(project.key, { ...project, count: 1 });
+  }
+  const ordered = [...projects.values()].sort(
+    (a, b) => b.count - a.count || a.label.localeCompare(b.label),
+  );
+
   const lines = [MARKERS.start];
-  lines.push(`<sub>最近核对 ${checkedAt} · 只读同步</sub>`);
-  if (staleMerged > 0) {
-    lines.push('');
-    lines.push(`> **状态过期：** 本次有 ${staleMerged} 条已合入记录保留了上次状态。`);
-  }
-  lines.push('');
-  lines.push('<details>');
-  lines.push(`<summary><strong>${merged.length} 项已合入上游</strong> · 展开列表</summary>`);
-  lines.push('');
-  if (merged.length === 0) {
-    lines.push('- 暂无');
+  if (ordered.length === 0) {
+    lines.push('暂无已合入的机器人相关上游项目');
   } else {
-    for (const entry of merged) lines.push(renderEntry(entry));
+    lines.push(`已合入 ${ordered.length} 个机器人相关上游项目：`);
+    lines.push('');
+    lines.push(ordered.map((project) => `[${project.label}](${project.url})`).join(' · '));
   }
-  lines.push('');
-  lines.push('</details>');
   lines.push(MARKERS.end);
   return lines.join('\n');
 }
@@ -487,8 +525,7 @@ async function main({ argv = process.argv.slice(2), env = process.env, cwd = pro
   fs.writeFileSync(statePath, `${JSON.stringify(stateFromResult(result), null, 2)}\n`);
 
   const counts = GROUPS.map((group) => `${group.label}=${result.entries.filter((entry) => entry.status === group.status).length}`);
-  const merged = result.entries.filter((entry) => entry.status === STATUS.MERGED).length;
-  log(`verified ${result.entries.length} record(s): ${counts.join(', ')}; rendered ${merged} merged; stale=${result.failures.length}`);
+  log(`verified ${result.entries.length} record(s): ${counts.join(', ')}; stale=${result.failures.length}`);
   if (result.failures.length > 0) log(`stale records kept from cache: ${result.failures.join(', ')}`);
 
   return { result, section, written: updated !== readme };

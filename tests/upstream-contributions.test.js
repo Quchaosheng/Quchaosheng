@@ -336,25 +336,6 @@ test('an API failure keeps the previous status and marks the record stale', asyn
   assert.ok(result.failures.includes('ros2/launch#1002'));
 });
 
-test('a stale merged contribution is flagged with its last verification time', () => {
-  const entries = [
-    {
-      id: 'ros2/launch#1002',
-      repo: 'ros2/launch',
-      number: 1002,
-      status: STATUS.MERGED,
-      mergeCommit: '58e2a722aaaa',
-      summary: 'Preserve CTest target identity in JUnit results',
-      stale: true,
-      lastVerified: '2026-11-20T00:00:00Z',
-    },
-  ];
-
-  const rendered = renderSection({ entries, checkedAt: '2026-11-30T00:00:00Z' });
-  assert.match(rendered, /状态过期/);
-  assert.match(rendered, /2026-11-20T00:00:00Z/);
-});
-
 test('an inaccessible record with no cache is reported, not silently dropped', async () => {
   const client = fixtureClient({ pages: [[]] });
 
@@ -378,22 +359,24 @@ test('an inaccessible record with no cache is reported, not silently dropped', a
 // Rendering
 // ---------------------------------------------------------------------------
 
-test('the rendered block lists only merged upstream work and records the checked time', () => {
+test('the rendered block names only merged robotics upstream projects, once per project', () => {
   const entries = [
     { id: 'ros2/launch#1002', repo: 'ros2/launch', number: 1002, status: STATUS.MERGED, mergeCommit: '58e2a722aaaa', summary: 'Preserve CTest target identity in JUnit results' },
+    { id: 'ros2/rclcpp#3368', repo: 'ros2/rclcpp', number: 3368, status: STATUS.MERGED, mergeCommit: '685402cf7e1b', summary: 'Emit executor execute tracepoint from shared entity paths' },
     { id: 'ros2/rclcpp#3375', repo: 'ros2/rclcpp', number: 3375, status: STATUS.PENDING, summary: 'Add a backlog test for the EventsCBGExecutor' },
     { id: 'ros-perception/vision_opencv#571', repo: 'ros-perception/vision_opencv', number: 571, status: STATUS.CLOSED, closedAt: '2026-10-21T00:00:00Z', summary: 'Fix cv_bridge CMake CMP0167 compatibility' },
+    { id: 'SurveyController/surveycore-py#5', repo: 'SurveyController/surveycore-py', number: 5, status: STATUS.MERGED, mergeCommit: 'f73d1047d240', summary: 'Support multi-select replay' },
+    { id: 'iovisor/bcc#5606', repo: 'iovisor/bcc', number: 5606, status: STATUS.MERGED, mergeCommit: 'abc123', summary: 'Docs change' },
+    { id: 'linux/osnoise', kind: 'linux-patch', label: 'linux: tracing/osnoise', commit: '5f8554105545', mailUrl: 'https://patch.msgid.link/x', status: STATUS.MERGED, mergeCommit: '5f8554105545', summary: 'tracing fix' },
     { id: `${AUTHOR}/ros2_control#1`, repo: `${AUTHOR}/ros2_control`, number: 1, status: STATUS.NOT_COUNTED, reason: 'target repository belongs to the author' },
   ];
 
-  const section = renderSection({ entries, checkedAt: '2026-11-30T00:00:00Z' });
+  const section = renderSection({ entries });
 
-  assert.match(section, /1 项已合入上游/);
-  assert.match(section, /https:\/\/github\.com\/ros2\/launch\/pull\/1002/);
-  assert.match(section, /58e2a722aaaa/);
-  assert.match(section, /最近核对 2026-11-30T00:00:00Z/);
-  assert.match(section, /<details>/);
-  assert.doesNotMatch(section, /待审|已关闭|不计入|rclcpp|vision_opencv|target repository belongs to the author/);
+  assert.match(section, /已合入 2 个机器人相关上游项目/);
+  assert.equal((section.match(/\[ROS 2\]\(https:\/\/github\.com\/ros2\)/g) || []).length, 1);
+  assert.match(section, /\[Linux\]\(https:\/\/github\.com\/torvalds\/linux\)/);
+  assert.doesNotMatch(section, /rclcpp|launch|surveycore|BCC|iovisor|待审|已关闭|不计入|merge_commit|58e2a722aaaa/);
   assert.equal(section.startsWith(MARKERS.start), true);
   assert.equal(section.endsWith(MARKERS.end), true);
 });

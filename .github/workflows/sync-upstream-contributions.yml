@@ -51,9 +51,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    # Serialize the two README-writing workflows; checkout main after the lock.
+    # One writer at a time for README/state; check out main after acquiring the lock.
     concurrency:
-      group: profile-readme-sync
+      group: sync-upstream-contributions
       cancel-in-progress: false
 
     steps:

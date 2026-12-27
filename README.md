@@ -129,11 +129,8 @@ C++ / Linux 系统软件工程师，专注机器人端侧推理运行时与系�
 
 <!-- ALL_PROJECTS:START -->
 - [**ros2-apriltag-docking-demo**](https://github.com/Quchaosheng/ros2-apriltag-docking-demo) — AprilTag docking with 6 admission guards (including pose-jump with angle wrapping); Guard is re-evaluated during the active task, not just at start.<br><sub><code>ROS 2 Jazzy</code> · <code>Nav2 Docking</code> · <code>AprilTag</code> · <code>Gazebo Harmonic</code> · <code>Python 3</code></sub>
-
 - [**robot-runtime-assurance**](https://github.com/Quchaosheng/robot-runtime-assurance) — Black-box runtime assurance and system acceptance for embodied robot runtimes: fault injection, three-state verdicts (confirmed/refuted/insufficient_evidence) and re-checkable evidence bundles.<br><sub><code>Python</code> · <code>Shell</code></sub>
-
 - [**ros2-control-vcan-motor-demo**](https://github.com/Quchaosheng/ros2-control-vcan-motor-demo) — ros2_control hardware interface over SocketCAN with 7 deterministic fault injectors; launch tests assert the safe-stop frame count upper bound at the CAN byte level.<br><sub><code>C++17</code> · <code>ROS 2 Humble</code> · <code>ros2_control</code> · <code>SocketCAN</code> · <code>launch_testing</code></sub>
-
 - [**Quchaosheng.github.io**](https://github.com/Quchaosheng/Quchaosheng.github.io) — Technical notes and project pages for Linux kernel, ROS 2, embedded systems, and robotics projects. Generated with Hexo.<br><sub><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code> · <code>GitHub Pages</code></sub>
 <!-- ALL_PROJECTS:END -->
 

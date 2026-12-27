@@ -16,10 +16,16 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # Serialize the two README-writing workflows; checkout main after the lock.
+    concurrency:
+      group: profile-readme-sync
+      cancel-in-progress: false
 
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Update project list
         uses: actions/github-script@v9

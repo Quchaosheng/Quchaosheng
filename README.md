@@ -23,27 +23,38 @@
 
 ## 核心项目
 
-> 执行边界 → 任务与验证 → 跨层观测：三个仓库分别负责「可靠执行」「提议与验证」「时间线与诊断」。
+三个库是同一条链路上的三层：Workbench 让模型提议动作并验证结果，det-embodied-rt 按期限、取消和去重规则执行动作请求，RoboTraceOpt 把一次执行拆成阶段时间线。本地 `apps/rua-console` 已经把它们串起来跑过：
+
+```text
+Workbench RobotUseAgent ── SkillRequest ──▶ det SkillRuntime (C++ runner)
+        │
+        └── AgentTrace NDJSON ──▶ RoboTraceOpt rtopt_cli --agent-events
+```
+
+默认联调是事后回放；`mode=live` 时由 `SkillRuntimeGate` 在派发前真正过 C++ 运行时。
 
 ### [det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)
 
-C++20 跨环境智能体执行运行时（CUA + RUA）：把上层提议的技能与后端的实际执行隔开，统一有界队列、期限、去重、取消确认、失败隔离和终态审计；旧 ACT/ORT 推理与 RTC 时间契约保留为可选执行后端。  
-**验证与边界**：SkillRuntime 17 组 / 798 条 CHECK，ACT 路径 x86 CPU P50 51.7 ms / P99 56.1 ms；当前仅有确定性 fake backend 单测，未接真实模型、浏览器/桌面或机器人硬件。
+给 CUA（浏览器/桌面操作）和 RUA（机器人技能）共用的 C++20 执行层。上层只提交 `SkillRequest`，具体动作由后端实现；运行时负责排队上限、单在途、期限与过期、同一 `request_id` 不重复执行、取消要等后端确认、失败后继续派发，以及保留终态记录和事件。旧的 ACT/ORT 推理和 RTC 时间契约还在，作为可选后端。
+
+目前验证只到单线程状态机加确定性 fake backend（SkillRuntime 17 组 / 798 条 CHECK）；ACT 旧路径在 x86 CPU 上测过 P50 51.7 ms / P99 56.1 ms。真实模型、浏览器/桌面和机器人硬件都还没接。
 
 ### [workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)
 
-Workbench / VORA Home Robot — Robot-Use Agent 平台：模型根据观测和历史只提议下一步受限工具调用，`ToolRegistry` / `PolicyValidator` 决定是否允许执行，独立观测与验证器给出 `confirmed` / `refuted` / `insufficient_evidence`，模型不能自己宣告完成。  
-**组成与边界**：Python 证据面（追加式事件库、世界模型、回放、看板）+ C++/ROS 2 执行面；三仓联动 RUA/CUA Console 已用 scripted provider 跑通，尚无实机闭环、真实模型成功率或真机证据。
+Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模型看当前观测和历史，只能从受限工具里提一个下一步调用；`ToolRegistry` 和 `PolicyValidator` 决定能不能执行，完成与否由独立观测和验证器给出，结论只有 `confirmed`、`refuted`、`insufficient_evidence` 三种，其中“证据不足”不算通过。Python 侧是追加式事件库、世界模型、回放和看板；C++/ROS 2 侧是固定 BehaviorTree 编排和设备命令。
+
+联动 Console 用 scripted provider 和桌面场景跑通了这条链路，故障注入场景里模型自称完成也会被拦下。还没做真实模型闭环和实机任务，也不报告模型成功率。
 
 ### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate)
 
-机器人 / 智能体跨层性能分析与诊断，当前主工作在 `v3-causal-gate` 分支。Agent 阶段 NDJSON 时间线按 `run_id` / `step_id` / `action_id` / `observation_id` 关联 `plan → validate → dispatch → execute → observe → verify`，缺失阶段明确标 `missing`、不补 0；保留旧 7 跳控制链的因果 DAG、来源门禁与 Perfetto 导出。  
-**验证与边界**：40 项断言 / 9 组、Agent 时间线 CLI 11/11（格式 fixture）；真实 eBPF / PMU 加载与 Orin 采集未完成。
+把一次 Agent 执行拆开，回答“时间花在哪一段”。Agent 阶段从 NDJSON 读 `plan / validate / dispatch / execute / observe / verify` 的阶段边界，用 `run_id`、`step_id`、`action_id`、`observation_id` 对齐；缺哪个阶段就标 `missing`，不补零，只对真实出现的边界算耗时。旧的 7 跳控制链、因果 DAG 和证据门禁保留，证据不全时返回 `InsufficientEvidence`，不硬给根因。
+
+40 项断言 / 9 组通过；Agent 阶段 CLI 自检 11/11，输入还是格式 fixture。真实 eBPF/PMU 采集和 Orin 上板没做。
 
 ## 其他项目
 
-- [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime) — ROS 2 任务运行时：固定 BehaviorTree 工作流、SocketCAN 设备桥接与 SQLite 任务历史；X5 上验证过 UVC ArUco 与双 CANable 通信，不含执行器运动与硬件急停。
-- [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net) — QEMU quard-star 上的 RISC-V64 SMP 操作系统：7 个普通 hart + 独立 FreeRTOS trusted hart，OpenSBI PMP 隔离；边界为 QEMU-only。
+- [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime) — ROS 2 任务运行时，固定 BehaviorTree 流程 + SocketCAN。
+- [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net) — QEMU 上的 RISC-V64 SMP 系统，7+1 hart + OpenSBI PMP 隔离。
 
 ## 开源贡献
 

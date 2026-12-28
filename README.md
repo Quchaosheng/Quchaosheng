@@ -53,8 +53,11 @@ Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模�
 
 ## 其他项目
 
-- [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime) — ROS 2 任务运行时，固定 BehaviorTree 流程 + SocketCAN。
+- [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime) — ROS 2 任务运行时：固定 BehaviorTree 流程 + SocketCAN 设备桥。
 - [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net) — QEMU 上的 RISC-V64 SMP 系统，7+1 hart + OpenSBI PMP 隔离。
+- [robot-runtime-assurance](https://github.com/Quchaosheng/robot-runtime-assurance) — 黑盒运行时验收：故障注入 + `confirmed` / `refuted` / `insufficient_evidence` 三态证据包。
+- [ros2-control-vcan-motor-demo](https://github.com/Quchaosheng/ros2-control-vcan-motor-demo) — `ros2_control` 经 SocketCAN 驱动双虚拟电机，7 类 CAN 故障注入。
+- [ros2-apriltag-docking-demo](https://github.com/Quchaosheng/ros2-apriltag-docking-demo) — Gazebo 中的 AprilTag 停靠流程，含 6 道准入 Guard。
 
 ## 开源贡献
 

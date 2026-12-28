@@ -21,7 +21,9 @@
   </p>
 </div>
 
-## 代表项目
+## 核心项目
+
+> 执行边界 → 任务与验证 → 跨层观测：三个仓库分别负责「可靠执行」「提议与验证」「时间线与诊断」。
 
 ### [det-embodied-rt](https://github.com/Quchaosheng/det-embodied-rt)
 
@@ -38,15 +40,10 @@ Workbench / VORA Home Robot — Robot-Use Agent 平台：模型根据观测和�
 机器人 / 智能体跨层性能分析与诊断，当前主工作在 `v3-causal-gate` 分支。Agent 阶段 NDJSON 时间线按 `run_id` / `step_id` / `action_id` / `observation_id` 关联 `plan → validate → dispatch → execute → observe → verify`，缺失阶段明确标 `missing`、不补 0；保留旧 7 跳控制链的因果 DAG、来源门禁与 Perfetto 导出。  
 **验证与边界**：40 项断言 / 9 组、Agent 时间线 CLI 11/11（格式 fixture）；真实 eBPF / PMU 加载与 Orin 采集未完成。
 
-### [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime)
+## 其他项目
 
-受任务契约约束的 ROS 2 运行时：规则、模型输入和视觉触发器只能提交白名单固定工作流，不能直接发送 CAN 命令；包含 BehaviorTree.CPP 编排、嵌套 Action、SocketCAN 设备桥接、诊断与 SQLite 任务历史，X5 上已验证 UVC ArUco 与双 CANable 通信。  
-**验证与边界**：11 packages；283 GoogleTest + 134 pytest；原生 X5/ARM64 运行已验证，执行器运动与硬件急停不在已验证范围。
-
-### [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net)
-
-QEMU quard-star 机器上的 C 语言 RISC-V64 SMP 操作系统：7 个普通 hart 运行 SMP 内核，独立 FreeRTOS trusted hart 负责可信运行时；OpenSBI domain 配置 PMP 权限，VirtIO block/net、FatFs 与 TCP/IP 子集支撑完整 M8 QEMU/TAP 验收。  
-**验证与边界**：PMP 双向访问拒绝由 QEMU fault probe 验证；真实芯片、DMA 隔离与物理时序未验证。
+- [embodied-agent-runtime](https://github.com/Quchaosheng/embodied-agent-runtime) — ROS 2 任务运行时：固定 BehaviorTree 工作流、SocketCAN 设备桥接与 SQLite 任务历史；X5 上验证过 UVC ArUco 与双 CANable 通信，不含执行器运动与硬件急停。
+- [quard-star-riscv64-net](https://github.com/Quchaosheng/quard-star-riscv64-net) — QEMU quard-star 上的 RISC-V64 SMP 操作系统：7 个普通 hart + 独立 FreeRTOS trusted hart，OpenSBI PMP 隔离；边界为 QEMU-only。
 
 ## 开源贡献
 

@@ -388,15 +388,6 @@
       "createdAt": null,
       "checkedAt": "2026-12-28T09:57:59Z"
     },
-    "SurveyController/surveycore-py#5": {
-      "status": "merged",
-      "mergedAt": "2026-11-09T09:38:40Z",
-      "mergeCommit": "f73d1047d2406eee3d03f05c72ef5ad9e143190d",
-      "mergedBy": "hungryM0",
-      "closedAt": null,
-      "createdAt": null,
-      "checkedAt": "2026-12-28T09:57:59Z"
-    },
     "torvalds/linux: tracing/osnoise: Don't start a kthread in timerlat user-space mode": {
       "status": "merged",
       "mergedAt": "2026-10-14T08:10:34Z",

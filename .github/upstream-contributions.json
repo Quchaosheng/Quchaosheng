@@ -305,13 +305,6 @@
       "summary": "Fix cv_bridge CMake CMP0167 compatibility"
     },
     {
-      "id": "SurveyController/surveycore-py#5",
-      "kind": "github-pr",
-      "repo": "SurveyController/surveycore-py",
-      "number": 5,
-      "summary": "feat(reverse-fill): 支持多选题逐字回放"
-    },
-    {
       "id": "torvalds/linux: tracing/osnoise: Don't start a kthread in timerlat user-space mode",
       "kind": "linux-patch",
       "repo": "torvalds/linux",

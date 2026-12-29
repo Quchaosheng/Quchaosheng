@@ -37,21 +37,21 @@ Workbench RobotUseAgent ── SkillRequest ──▶ det SkillRuntime (C++ runn
 
 给 CUA（浏览器/桌面操作）和 RUA（机器人技能）共用的 C++20 执行层。上层只提交 `SkillRequest`，具体动作由后端实现；运行时负责排队上限、单在途、期限与过期、同一 `request_id` 不重复执行、取消要等后端确认、失败后继续派发，以及保留终态记录和事件。旧的 ACT/ORT 推理和 RTC 时间契约还在，作为可选后端。
 
-验证：SkillRuntime 17 组 / 798 条 CHECK（确定性 fake backend）；ACT 旧路径在 x86 CPU 上 P50 51.7 ms / P99 56.1 ms。
+验证：SkillRuntime 17 组 / 798 条 CHECK（确定性 fake backend），核心回归 38 组 / 488 条 CHECK；ACT 旧路径在 x86 CPU 上 ORT parity 4.77e-7 / 7.45e-7、P50 51.7 ms / P99 56.1 ms；1 kHz 控制线程零堆分配，绑核 idle tick jitter p99 57.3 µs（未绑定 84.5 µs），推理核被 `stress-ng` 抢占时 infer p50 303→581 ms 而控制 p99 仍 55.7 µs；`--transport shm` 双槽 POSIX SHM 往返 p50 1.44→1.02 ms（mock IPC）。
 
 ### [workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)
 
 Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模型看当前观测和历史，只能从受限工具里提一个下一步调用；`ToolRegistry` 和 `PolicyValidator` 决定能不能执行，完成与否由独立观测和验证器给出，结论只有 `confirmed`、`refuted`、`insufficient_evidence` 三种，其中“证据不足”不算通过。Python 侧是追加式事件库、世界模型、回放和看板；C++/ROS 2 侧是固定 BehaviorTree 编排和设备命令。
 
-验证：`apps/rua-console` 用 scripted provider 和桌面场景跑通三仓联动（92 项 API / 产物检查），故障注入场景里模型自称完成也会被拦下；另有本地真实 Ollama（`qwen3:0.6b`）smoke，执行器与观测器仍是 fake。
+验证：`apps/rua-console` 用 scripted provider 和桌面场景跑通三仓联动（92 项 API / 产物检查；`SkillRuntimeGate` 并发测试 35 项），故障注入场景里模型自称完成也会被拦下；另有本地真实 Ollama（`qwen3:0.6b`）smoke，执行器与观测器仍是 fake。
 
-### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate)
+### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt)
 
-把一次 Agent 执行拆开，回答“时间花在哪一段”。Agent 阶段从 NDJSON 读 `plan / validate / dispatch / execute / observe / verify` 的阶段边界，用 `run_id`、`step_id`、`action_id`、`observation_id` 对齐；缺哪个阶段就标 `missing`，不补零，只对真实出现的边界算耗时。旧的 7 跳控制链、因果 DAG 和证据门禁保留，证据不全时返回 `InsufficientEvidence`，不硬给根因。
+把一次 Agent 执行拆开，回答“时间花在哪一段”。Agent 阶段从 NDJSON 读 `plan / validate / dispatch / execute / observe / verify` 的阶段边界，用 `run_id`、`step_id`、`action_id`、`observation_id` 对齐；缺哪个阶段就标 `missing`，不补零，只对真实出现的边界算耗时，报告附阶段聚合、异常步与慢步 Top-N。旧的 7 跳控制链、因果 DAG 和证据门禁保留，证据不全时返回 `InsufficientEvidence`，不硬给根因。
 
-验证：40 项断言 / 9 组通过；Agent 阶段 CLI 自检 11/11（格式 fixture）。
+验证：C++20 主路径 40 项断言 / 9 组通过；Agent 阶段 CLI 自检 13/13（格式 fixture）；无 root `/proc` 调度采集器 4/4；det `--export-trace` 真实 1 kHz 控制/推理 trace 转换 2/2（只覆盖 plan/execute/observe）。
 
-> **当前边界**：上述数据来自单元测试、确定性 fake backend、格式 fixture 与 x86 CPU 基准；真实的模型闭环、eBPF/PMU 采集、浏览器/桌面和机器人硬件尚未接入。
+> **当前边界**：上述数据来自单元测试、确定性 fake backend、格式 fixture 与本机 x86 CPU 单次实测；真实的模型闭环、eBPF/PMU 采集、浏览器/桌面和机器人硬件尚未接入，det 的实时隔离数字没有 SCHED_FIFO / isolcpus / Orin 板端证据。
 
 ## 其他项目
 
@@ -82,7 +82,7 @@ Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模�
 ## 技术笔记
 
 - [quchaosheng.github.io](https://quchaosheng.github.io/) — Linux kernel、ROS 2、嵌入式系统与机器人系统的工程记录。
-- 设计文档：[SkillRuntime 协议](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/SKILL-PROTOCOL.md) · [Robot-Use Agent 架构](https://github.com/Quchaosheng/workbench-mobile-home-robot/blob/main/docs/architecture/robot-use-agent.md) · [Agent 阶段时间线](https://github.com/Quchaosheng/RoboTraceOpt/blob/v3-causal-gate/docs/AGENT-TRACE.md) · [RISC-V64 QEMU 边界](https://github.com/Quchaosheng/quard-star-riscv64-net/blob/main/docs/limitations.md)
+- 设计文档：[SkillRuntime 协议](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/SKILL-PROTOCOL.md) · [实时隔离与 trace 证据](https://github.com/Quchaosheng/det-embodied-rt/blob/main/docs/REALTIME-EVIDENCE.md) · [Robot-Use Agent 架构](https://github.com/Quchaosheng/workbench-mobile-home-robot/blob/main/docs/architecture/robot-use-agent.md) · [Agent 阶段时间线](https://github.com/Quchaosheng/RoboTraceOpt/blob/main/docs/AGENT-TRACE.md) · [RISC-V64 QEMU 边界](https://github.com/Quchaosheng/quard-star-riscv64-net/blob/main/docs/limitations.md)
 
 <div align="center">
   <sub>Build the boundary. Trace the failure. Keep the evidence.</sub>

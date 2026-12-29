@@ -23,7 +23,7 @@
 
 ## 核心项目
 
-三个库是同一条链路上的三层：Workbench 让模型提议动作并验证结果，det-embodied-rt 按期限、取消和去重规则执行动作请求，RoboTraceOpt 把一次执行拆成阶段时间线。本地 `apps/rua-console` 已经把它们串起来跑过：
+三个库是同一条链路上的三层：Workbench 让模型提议动作并验证结果，det-embodied-rt 按期限、取消和去重规则执行动作请求，RoboTraceOpt 把一次执行拆成阶段时间线。本地 `apps/rua-console` 用真实进程把三者串起来跑通：
 
 ```text
 Workbench RobotUseAgent ── SkillRequest ──▶ det SkillRuntime (C++ runner)
@@ -37,19 +37,21 @@ Workbench RobotUseAgent ── SkillRequest ──▶ det SkillRuntime (C++ runn
 
 给 CUA（浏览器/桌面操作）和 RUA（机器人技能）共用的 C++20 执行层。上层只提交 `SkillRequest`，具体动作由后端实现；运行时负责排队上限、单在途、期限与过期、同一 `request_id` 不重复执行、取消要等后端确认、失败后继续派发，以及保留终态记录和事件。旧的 ACT/ORT 推理和 RTC 时间契约还在，作为可选后端。
 
-目前验证只到单线程状态机加确定性 fake backend（SkillRuntime 17 组 / 798 条 CHECK）；ACT 旧路径在 x86 CPU 上测过 P50 51.7 ms / P99 56.1 ms。真实模型、浏览器/桌面和机器人硬件都还没接。
+验证：SkillRuntime 17 组 / 798 条 CHECK（确定性 fake backend）；ACT 旧路径在 x86 CPU 上 P50 51.7 ms / P99 56.1 ms。
 
 ### [workbench-mobile-home-robot](https://github.com/Quchaosheng/workbench-mobile-home-robot)
 
 Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模型看当前观测和历史，只能从受限工具里提一个下一步调用；`ToolRegistry` 和 `PolicyValidator` 决定能不能执行，完成与否由独立观测和验证器给出，结论只有 `confirmed`、`refuted`、`insufficient_evidence` 三种，其中“证据不足”不算通过。Python 侧是追加式事件库、世界模型、回放和看板；C++/ROS 2 侧是固定 BehaviorTree 编排和设备命令。
 
-联动 Console 用 scripted provider 和桌面场景跑通了这条链路，故障注入场景里模型自称完成也会被拦下。还没做真实模型闭环和实机任务，也不报告模型成功率。
+验证：`apps/rua-console` 用 scripted provider 和桌面场景跑通三仓联动（92 项 API / 产物检查），故障注入场景里模型自称完成也会被拦下；另有本地真实 Ollama（`qwen3:0.6b`）smoke，执行器与观测器仍是 fake。
 
 ### [RoboTraceOpt](https://github.com/Quchaosheng/RoboTraceOpt/tree/v3-causal-gate)
 
 把一次 Agent 执行拆开，回答“时间花在哪一段”。Agent 阶段从 NDJSON 读 `plan / validate / dispatch / execute / observe / verify` 的阶段边界，用 `run_id`、`step_id`、`action_id`、`observation_id` 对齐；缺哪个阶段就标 `missing`，不补零，只对真实出现的边界算耗时。旧的 7 跳控制链、因果 DAG 和证据门禁保留，证据不全时返回 `InsufficientEvidence`，不硬给根因。
 
-40 项断言 / 9 组通过；Agent 阶段 CLI 自检 11/11，输入还是格式 fixture。真实 eBPF/PMU 采集和 Orin 上板没做。
+验证：40 项断言 / 9 组通过；Agent 阶段 CLI 自检 11/11（格式 fixture）。
+
+> **当前边界**：上述数据来自单元测试、确定性 fake backend、格式 fixture 与 x86 CPU 基准；真实的模型闭环、eBPF/PMU 采集、浏览器/桌面和机器人硬件尚未接入。
 
 ## 其他项目
 
@@ -66,6 +68,16 @@ Workbench（产品名 VORA Home Robot）管的是“模型说了不算”。模�
 
 [ROS 2](https://github.com/ros2) · [Fast-DDS](https://github.com/eProsima/Fast-DDS) · [microduck](https://github.com/pollen-robotics/microduck) · [BehaviorTree.CPP](https://github.com/BehaviorTree/BehaviorTree.CPP) · [Linux](https://github.com/torvalds/linux) · [ros2_control](https://github.com/ros-controls/ros2_control)
 <!-- UPSTREAM:END -->
+
+已合入的代表性 PR：
+
+- **Linux mainline** — [tracing/osnoise: Don't start a kthread in timerlat user-space mode](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=5f855410554564ca05903979e6dab96e754d8773)：timerlat 用户态模式不再多起一个 kthread
+- [ros-controls/ros2_control#3714](https://github.com/ros-controls/ros2_control/pull/3714) — `--unload-on-kill` 在清理前忽略第二次 SIGINT
+- [ros2/rmw_zenoh#1074](https://github.com/ros2/rmw_zenoh/pull/1074) — 订阅消息原地反序列化
+- [eProsima/Fast-DDS#6559](https://github.com/eProsima/Fast-DDS/pull/6559) — 打开健康共享内存端口时避免 333 ms 等待
+- [ros2/rclcpp#3368](https://github.com/ros2/rclcpp/pull/3368) — 共享实体路径也发出 executor execute tracepoint
+- [sched-ext/scx#4107](https://github.com/sched-ext/scx/pull/4107) — 无 NUMA 内核上跳过 task mempolicy 查找
+- [pollen-robotics/microduck#432](https://github.com/pollen-robotics/microduck/pull/432) — mediad 按机器人时钟给帧打时间戳
 
 ## 技术笔记
 
